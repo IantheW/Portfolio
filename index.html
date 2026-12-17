@@ -5,13 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Siyu Wang | Portfolio</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/main.css">
+  <script src="./assets/js/main.js" defer></script>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">Portfolio</p>
-    <h1>Siyu Wang</h1>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="./" aria-current="page">Siyu Wang</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="./work/">Work</a></li>
+          <li><a href="./about/">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="intro-heading">
+      <h1 id="intro-heading">Hi, I'm Siyu.</h1>
+      <p class="intro">I'm a Business Analytics graduate student at the University of Illinois Urbana-Champaign, with a background in economics and an interest in data, business, and finance.</p>
+      <a class="text-link" href="about/">More about me <span aria-hidden="true">→</span></a>
+    </section>
+    <section aria-labelledby="selected-work-heading">
+      <div class="section-header">
+        <h2 id="selected-work-heading">Selected Work</h2>
+        <a class="text-link" href="work/">View All Work <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="project-grid" role="list">
+      <li class="project-card">
+        <article>
+          <h3><a href="work/orlando-transportation-data-warehouse.html">Orlando Transportation Data Warehouse &amp; Analytics</a></h3>
+          <p class="project-summary">Data warehousing and analytics for transportation in Orlando.</p>
+        </article>
+      </li>
+      <li class="project-card">
+        <article>
+          <h3><a href="work/college-town-housing-market.html">College-Town Housing Market Analysis</a></h3>
+          <p class="project-summary">An analysis of housing markets in college towns.</p>
+        </article>
+      </li>
+      <li class="project-card">
+        <article>
+          <h3><a href="work/business-process-analytics.html">Business Process Analytics &amp; Optimization</a></h3>
+          <p class="project-summary">The use of analytics to understand and improve business processes.</p>
+        </article>
+      </li>
+      <li class="project-card">
+        <article>
+          <h3><a href="work/card-network-risk-analytics.html">Card Network Risk Analytics &amp; AI Agent</a></h3>
+          <p class="project-status">In Progress</p>
+          <p class="project-summary">A project exploring card network risk analytics and an AI agent.</p>
+        </article>
+      </li>
+      </ul>
+    </section>
   </main>
+  <footer class="site-footer" id="contact" aria-labelledby="contact-heading" tabindex="-1">
+    <div class="container footer-inner">
+      <h2 id="contact-heading">Contact</h2>
+      <p>Contact details will be added here.</p>
+    </div>
+  </footer>
 </body>
 </html>
