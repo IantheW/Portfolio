@@ -1,0 +1,157 @@
+.duolingo-case-study {
+  max-width: 62rem;
+}
+
+.duolingo-case-study .detail-heading {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.duolingo-case-study .detail-heading h1 {
+  max-width: 22ch;
+}
+
+.duolingo-case-study .back-link {
+  margin-bottom: 1.15rem;
+}
+
+.duolingo-case-study .detail-section {
+  padding-block: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.duolingo-case-study .detail-section p,
+.duolingo-lead {
+  max-width: 66ch;
+}
+
+.duolingo-lead {
+  margin-top: 0.8rem;
+  font-size: 1.125rem;
+}
+
+.duolingo-case-study .case-study-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
+}
+
+.duolingo-case-study .case-study-figure:has(.evidence-image-link) {
+  max-width: 46rem;
+}
+
+.duolingo-case-study .case-study-figure + p {
+  margin-top: 1rem;
+}
+
+.duolingo-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: clamp(0.72rem, 2.3vw, 0.95rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.duolingo-matrix caption {
+  padding-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 650;
+}
+
+.duolingo-matrix th,
+.duolingo-matrix td {
+  padding: 0.55rem clamp(0.15rem, 0.8vw, 0.7rem);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.duolingo-matrix th:first-child {
+  width: 37%;
+  text-align: left;
+}
+
+.duolingo-matrix thead,
+.duolingo-substitute {
+  background: var(--surface);
+}
+
+.duolingo-matrix small,
+.duolingo-scorecard small {
+  display: block;
+  color: var(--accent);
+}
+
+.duolingo-workflow,
+.duolingo-scorecard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.duolingo-workflow > div,
+.duolingo-scorecard > div {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--surface);
+}
+
+.duolingo-workflow span,
+.duolingo-scorecard dd span {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.duolingo-scorecard dt {
+  font-weight: 650;
+}
+
+.duolingo-scorecard dd {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.duolingo-scorecard dd strong {
+  font: 400 1.6rem/1.15 var(--serif);
+}
+
+.duolingo-scorecard .duolingo-q1 {
+  border: 2px solid var(--accent);
+  padding: calc(0.85rem - 1px);
+}
+
+.duolingo-details {
+  margin-top: 1.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+}
+
+.duolingo-details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.duolingo-details p {
+  margin-top: 0.65rem;
+}
+
+@media (min-width: 36rem) {
+  .duolingo-scorecard dt {
+    min-height: 2.8rem;
+  }
+
+  .duolingo-workflow,
+  .duolingo-scorecard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .duolingo-workflow,
+  .duolingo-scorecard {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

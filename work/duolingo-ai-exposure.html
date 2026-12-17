@@ -6,6 +6,7 @@
   <title>Duolingo AI Exposure &amp; Corporate Governance | Siyu Wang</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/duolingo-case-study.css">
   <script src="../assets/js/main.js" defer></script>
 </head>
 <body>
@@ -23,14 +24,105 @@
     </div>
   </header>
   <main class="container" id="main-content" tabindex="-1">
-    <article class="project-detail">
+    <article class="project-detail duolingo-case-study">
       <header class="page-heading detail-heading">
         <a class="text-link back-link" href="./"><span aria-hidden="true">←</span> All Work</a>
+        <p class="case-study-meta">Team Project · BDI 513 · Fall 2026</p>
         <h1>Duolingo AI Exposure &amp; Corporate Governance</h1>
+        <p class="duolingo-lead">I compared five years of archived website claims across Duolingo, Coursera, and Chegg, then contributed the verified homepage finding to our team’s AI Exposure Scorecard.</p>
+        <dl class="case-study-stats">
+          <div><dt>Companies</dt><dd>3</dd></div>
+          <div><dt>Sampled years</dt><dd>5</dd></div>
+          <div><dt>Available observations</dt><dd>30</dd></div>
+          <div><dt>Unavailable observations</dt><dd>10</dd></div>
+          <div><dt>Matching metric pairs</dt><dd>121</dd></div>
+        </dl>
       </header>
+
       <section class="detail-section" aria-labelledby="overview">
-        <h2 id="overview">Overview</h2>
-        <p>Duolingo’s exposure to AI from a corporate governance perspective.</p>
+        <h2 id="overview">Business question and my role</h2>
+        <p>After Duolingo announced its AI-first strategy in 2025, our team examined what an outside reader could learn about its products, oversight, disclosures, and financial exposure. My research question, Q1, focused on how the company described AI in public and how its language compared with two education peers.</p>
+        <p>I independently completed the homepage and product-page analysis for all three companies with AI assistance. Each teammate independently completed their assigned question, Q6, Q12, or Q17. We collaborated on the scorecard, governance policy, and overall synthesis. In the final presentation, I presented slides 2 and 3, covering the scorecard and Q1, and points 3–5 on slide 8, covering incident escalation, cost and benefit reporting, and regulatory classification.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="homepages">
+        <h2 id="homepages">Duolingo’s homepage repeated two AI claims</h2>
+        <p>Each sampled Duolingo homepage contained two AI mentions, one about personalized learning and one about the English Test. The test wording changed in 2023, and both passages stayed consistent across the 2023–2026 samples. Coursera and Chegg’s counts varied. Annual snapshots describe the language visible on those dates and leave changes between captures unobserved.</p>
+        <figure class="case-study-figure">
+          <a class="evidence-image-link" data-image-viewer href="../assets/images/duolingo-ai/homepage-ai-mentions.webp" aria-label="Enlarge the homepage AI mentions chart">
+            <img src="../assets/images/duolingo-ai/homepage-ai-mentions.webp" width="1296" height="765" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="From 2022 to 2026, Duolingo had 2 mentions each year, Coursera had 3, 3, 4, 3, and 6, and Chegg had 0, 0, 2, 2, and 0.">
+          </a>
+          <figcaption>Standalone AI mentions in one homepage capture per company per year. Analysis by Siyu Wang using the Internet Archive Wayback Machine. <a href="https://web.archive.org/web/20260930174253/https://www.duolingo.com/">Duolingo 2026</a> · <a href="https://web.archive.org/web/20261001003800/https://www.coursera.org/">Coursera 2026</a> · <a href="https://web.archive.org/web/20261001222009/https://www.chegg.com/">Chegg 2026</a></figcaption>
+        </figure>
+        <details class="duolingo-details">
+          <summary>Read the homepage counts as a table</summary>
+          <table class="duolingo-matrix">
+            <caption>Standalone AI mentions by sampled year</caption>
+            <thead><tr><th scope="col">Company</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Duolingo</th><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+              <tr><th scope="row">Coursera</th><td>3</td><td>3</td><td>4</td><td>3</td><td>6</td></tr>
+              <tr><th scope="row">Chegg</th><td>0</td><td>0</td><td>2</td><td>2</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="detail-section" aria-labelledby="products">
+        <h2 id="products">Product pages revealed gaps in archive coverage</h2>
+        <p>The direct Duolingo Max page yielded no usable annual captures. I tracked its official explainer as a separate substitute with its own dates. The browser-checked 2023 explainer contained 12 AI mentions. The usable English Test applicant pages had zero standalone mentions, while two years remained unavailable after replay attempts. I used the homepage series for the scorecard and kept the product observations as separate evidence.</p>
+        <figure class="case-study-figure">
+          <table class="duolingo-matrix">
+            <caption>Product-page evidence by sampled year</caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Duolingo Max</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr class="duolingo-substitute"><th scope="row">Max explainer <small>Substitute</small></th><td>—</td><td>12</td><td>12*</td><td>12*</td><td>12*</td></tr>
+              <tr><th scope="row">Duolingo English Test</th><td>0</td><td>—</td><td>0</td><td>—</td><td>0</td></tr>
+              <tr><th scope="row">Coursera Coach</th><td>—</td><td>—</td><td>1*</td><td>1*</td><td>1</td></tr>
+              <tr><th scope="row">Chegg Study</th><td>0*</td><td>0*</td><td>2*</td><td>2*</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <figcaption>0 = zero mentions in the extracted text. — = unavailable. * = estimate pending browser verification. Analysis by Siyu Wang using archived company pages, including the <a href="https://web.archive.org/web/20230925233727/https://blog.duolingo.com/duolingo-max/">official Max explainer</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" aria-labelledby="method">
+        <h2 id="method">Tools &amp; methods</h2>
+        <p>I selected Wayback captures near October 1, recorded their actual timestamps and redirects, and documented the extracted page boundaries. Wolfram Language produced the primary counts. Python independently counted tokens and expanded phrases from the same saved text. I tracked browser source review separately, because two programs can agree on text from an incomplete replay.</p>
+        <figure class="case-study-figure">
+          <div class="duolingo-workflow">
+            <div><strong>Document the capture</strong><span>Wayback date, page identity, replay status, and text boundary</span></div>
+            <div><strong>Count with Wolfram</strong><span>Standalone AI and an expanded dictionary of AI terms</span></div>
+            <div><strong>Cross-check with Python</strong><span>Independent token enumeration and phrase matching</span></div>
+            <div><strong>Reconcile the results</strong><span>121 matching pairs · 40 unavailable metric rows across 10 observations</span></div>
+          </div>
+          <figcaption>Workflow and reconciliation totals from Siyu Wang’s Q1 analysis. During the portfolio source review, the Python reruns reproduced the saved checks and were compared with the submitted Wolfram results.</figcaption>
+        </figure>
+        <details class="duolingo-details">
+          <summary>Source reliability and comparison limits</summary>
+          <p>Nine available product observations still needed browser review. The 2026 Duolingo homepage replay retained both AI passages but omitted several sections present in earlier saved text, so I excluded per-1,000-word rates from the scorecard. Coursera Coach’s 2026 capture was from April. Chegg’s 2024 homepage and Study samples had 89.1% character similarity, so I kept them separate and avoided treating the overlapping text as independent evidence.</p>
+        </details>
+      </section>
+
+      <section class="detail-section" aria-labelledby="governance">
+        <h2 id="governance">Public evidence informed proposed governance controls</h2>
+        <p>Our team found that Duolingo quantified an AI-related cost in the reviewed disclosures. The FY2025 10-K discussed benefits qualitatively, and our review found no quantified benefit among its 73 AI-related sentences. The other scorecard measures captured public claims, oversight language, and the timing of the company’s filing about the AI-first memo.</p>
+        <figure class="case-study-figure">
+          <dl class="duolingo-scorecard">
+            <div class="duolingo-q1"><dt>Q1 · Website claims <small>My analysis</small></dt><dd><strong>2 mentions</strong><span>In each sampled Duolingo homepage</span></dd></div>
+            <div><dt>Q6 · Oversight</dt><dd><strong>0 mentions</strong><span>In the specified 2026 proxy risk-oversight section</span></dd></div>
+            <div><dt>Q12 · Disclosure</dt><dd><strong>305 days</strong><span>From public memo to first qualifying SEC filing reviewed</span></dd></div>
+            <div><dt>Q17 · Financial exposure</dt><dd><strong>−1.9 points</strong><span>Q1 2025 gross margin versus Q1 2024, attributed mainly to higher generative AI costs by Duolingo</span></dd></div>
+          </dl>
+          <figcaption>Redrawn from the Group F4 AI Exposure Scorecard. Sources include archived homepages, the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026025728/duol-20260417.htm">2026 proxy</a>, the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm">FY2025 10-K</a>, and the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000156208825000100/duol-20250331.htm">Q1 2025 10-Q</a>. The disclosure interval is 304 days by EDGAR acceptance date.</figcaption>
+        </figure>
+        <p>The team’s draft policy proposed an evidence register for public AI claims, named owners and board reporting, human review for consequential decisions, incident escalation, and a quantified cost and benefit for each material AI system. These were recommendations for board consideration.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="limitations">
+        <h2 id="limitations">Limitations and takeaway</h2>
+        <p>Website mentions measure public language. They do not establish how AI is implemented, whether it works, or whether one company uses it more extensively. The filing interval depends on the team’s definition of a qualifying disclosure. My main takeaway was to document the boundary of each metric before using it to recommend a governance control.</p>
       </section>
     </article>
   </main>
