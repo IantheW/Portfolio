@@ -1,0 +1,164 @@
+.portfolio-case-study {
+  --apple: #2456a6;
+  --microsoft: #6b3f89;
+  --dominated: #637187;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.portfolio-case-study .detail-heading h1 {
+  max-width: 19ch;
+}
+
+.portfolio-lead {
+  margin-top: 0.8rem;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+
+.portfolio-review-date {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.portfolio-case-study .detail-section {
+  padding-block: clamp(1.5rem, 4vw, 2.4rem);
+}
+
+.portfolio-case-study .detail-section p {
+  max-width: 70ch;
+}
+
+.portfolio-figure {
+  max-width: 43rem;
+}
+
+.portfolio-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  padding-left: 0;
+  margin-block: 0.7rem;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.portfolio-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.portfolio-rule {
+  width: 1.2rem;
+  border-top: 3px solid var(--apple);
+}
+
+.portfolio-dashed {
+  border-top: 3px dashed var(--dominated);
+}
+
+.portfolio-swatch,
+.portfolio-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.125rem;
+  background: var(--apple);
+}
+
+.portfolio-msft,
+.portfolio-dot {
+  background: var(--microsoft);
+}
+
+.portfolio-dot {
+  border-radius: 50%;
+}
+
+.portfolio-allocations {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.portfolio-allocations dt {
+  font-weight: 600;
+}
+
+.portfolio-allocations small {
+  display: block;
+  font-weight: 400;
+  margin-block: 0.1rem 0.3rem;
+}
+
+.portfolio-allocations dd {
+  display: grid;
+  grid-template-columns: var(--apple-weight) 1fr;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.3rem;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-allocations dd > span {
+  padding-block: 0.4rem;
+  text-align: center;
+  background: var(--apple);
+}
+
+.portfolio-allocations dd > span + span {
+  background: var(--microsoft);
+}
+
+.portfolio-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.portfolio-details {
+  max-width: 43rem;
+  margin-top: 1rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+}
+
+.portfolio-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.portfolio-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 0.55rem;
+  font-size: clamp(0.7rem, 2.8vw, 0.9rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-table caption {
+  padding-bottom: 0.35rem;
+  text-align: left;
+}
+
+.portfolio-table th,
+.portfolio-table td {
+  padding: 0.4rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.portfolio-table th:first-child {
+  text-align: left;
+}
+
+.portfolio-case-study .portfolio-disclaimer {
+  font-size: 0.875rem;
+}
