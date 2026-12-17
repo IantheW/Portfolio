@@ -23,14 +23,121 @@
     </div>
   </header>
   <main class="container" id="main-content" tabindex="-1">
-    <article class="project-detail">
+    <article class="project-detail orlando-case-study">
       <header class="page-heading detail-heading">
         <a class="text-link back-link" href="./"><span aria-hidden="true">←</span> All Work</a>
+        <p class="case-study-meta">Academic Team Project · BADM 554 · Fall 2026</p>
         <h1>Orlando Transportation Data Warehouse &amp; Analytics</h1>
+        <p class="intro">I recovered five missing expressway traffic totals and delivered a complete monthly series for a team warehouse that brought together Orlando weather, road traffic, airport activity, and public transit.</p>
       </header>
+
+      <section class="detail-section" aria-labelledby="at-a-glance">
+        <h2 id="at-a-glance">Project at a glance</h2>
+        <dl class="case-study-stats">
+          <div><dt>Observation period</dt><dd>2022–2025</dd></div>
+          <div><dt>Months in the CFX handoff</dt><dd>48</dd></div>
+          <div><dt>Traffic totals recovered</dt><dd>5</dd></div>
+          <div><dt>Public data domains</dt><dd>4</dd></div>
+        </dl>
+      </section>
+
       <section class="detail-section" aria-labelledby="overview">
-        <h2 id="overview">Overview</h2>
-        <p>Data warehousing and analytics for transportation in Orlando.</p>
+        <h2 id="overview">Overview and my role</h2>
+        <p>Our team used a transportation planning scenario to ask whether monthly weather patterns tracked changes in activity across expressways, the airport, and transit.</p>
+        <p>I owned the Central Florida Expressway Authority (CFX) data preparation and handoff. I wrote and submitted the Milestone 6 README for the team, contributed BigQuery validation and query evidence to the milestone package, and presented the analytical validation section in our final presentation. The integrated warehouse, BigQuery implementation, and final analytical SQL were team deliverables.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="tools-and-methods">
+        <h2 id="tools-and-methods">Tools &amp; Methods</h2>
+        <p><strong>Data engineering.</strong> Python and SQL for extract, transform, and load (ETL) work. Parquet for the expressway fact and month-dimension handoffs. DuckDB for the team warehouse and integrity checks, and BigQuery for team querying and validation.</p>
+        <p><strong>Validation and analytics.</strong> Monthly key uniqueness, completeness, source-to-warehouse reconciliation, and exploratory Pearson correlations adjusted for time patterns.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="recovery">
+        <h2 id="recovery">Recovering missing expressway traffic totals</h2>
+        <p>The first CFX extract contained 44 records, including a January 2025 record with a blank traffic total. January, March, and June 2022 and June 2024 were absent entirely. I recovered the five totals from later CFX reports and used the completed series to prepare the two warehouse handoff tables.</p>
+        <figure class="case-study-figure orlando-figure">
+          <div class="orlando-recovery">
+            <dl class="orlando-completeness">
+              <div><dt>Initial extract</dt><dd>43 of 48 <span>89.6%</span></dd></div>
+              <div><dt>Completed handoff</dt><dd>48 of 48 <span>100%</span></dd></div>
+            </dl>
+            <img src="../assets/images/orlando-transportation/monthly-coverage.svg" width="520" height="194" alt="Initial coverage by month and year. Rows were absent in January, March, and June 2022 and June 2024. January 2025 was present with a blank total. Every other month had a total.">
+            <ul class="orlando-legend" aria-label="Initial coverage chart legend">
+              <li><span class="coverage-mark coverage-available" aria-hidden="true"></span>Total available</li>
+              <li><span class="coverage-mark coverage-absent" aria-hidden="true"></span>Row absent</li>
+              <li><span class="coverage-mark coverage-blank" aria-hidden="true"></span>Total blank</li>
+            </ul>
+          </div>
+          <figcaption>Coverage measures how many expected months have a recorded expressway traffic total. Overall data accuracy requires separate checks.</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" aria-labelledby="architecture">
+        <h2 id="architecture">ETL and warehouse architecture</h2>
+        <p>Each source followed its own preparation steps before the team joined them at one shared monthly grain. The diagram shows how my expressway tables entered the integrated warehouse.</p>
+        <figure class="orlando-figure">
+          <div class="orlando-pipeline">
+            <h3>Public inputs and monthly preparation</h3>
+            <ul class="orlando-inputs">
+              <li class="orlando-own-input"><strong>Expressway traffic</strong><span>I restored missing totals and prepared the monthly CFX series.</span></li>
+              <li><strong>Weather</strong><span>Aggregate observations by month.</span></li>
+              <li><strong>Airport activity</strong><span>Summarize passenger and flight measures by month.</span></li>
+              <li><strong>Public transit</strong><span>Summarize ridership and service measures by month.</span></li>
+            </ul>
+            <ol class="orlando-flow">
+              <li><strong>Parquet handoffs</strong><span>I delivered the expressway fact and month dimension.</span></li>
+              <li><strong>DuckDB integration</strong><span>The team matched and checked records using the shared date key.</span></li>
+              <li><strong>Final warehouse</strong><span>The team assembled a monthly fact table with dimensions and reference tables, then exported the warehouse tables for BigQuery.</span></li>
+            </ol>
+          </div>
+          <figcaption>Simplified workflow from public source data to the team's monthly analytical warehouse.</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" aria-labelledby="quality">
+        <h2 id="quality">Data quality and technical documentation</h2>
+        <p>I documented field definitions and units, reconciliation evidence, seasonal baseline rules, and how to flag months with toll suspensions. That gave the team a common reference for interpreting the expressway data and verifying the handoff.</p>
+        <dl class="orlando-checks">
+          <div><dt>Monthly coverage</dt><dd>48 of 48 traffic totals available.</dd></div>
+          <div><dt>Key uniqueness</dt><dd>One record per month in each CFX handoff table.</dd></div>
+          <div><dt>Reconciliation</dt><dd>All 48 handoff totals matched the integrated warehouse.</dd></div>
+        </dl>
+      </section>
+
+      <section class="detail-section" aria-labelledby="findings">
+        <h2 id="findings">Team analytical findings</h2>
+        <p>In the validation section I presented, the team first found a negative rainfall–transit correlation after accounting for seasonality. The relationship shifted close to zero after also accounting for differences between years. The exploratory analysis covered 45 months. Three months with hurricane-related toll suspensions were excluded because the toll policy temporarily changed the conditions under which expressway traffic was measured.</p>
+        <p>Checking the same relationship under both approaches helped the team reconsider the initial interpretation. Month-level correlations describe patterns in the observed data and cannot establish what caused ridership to change.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="ai-validation">
+        <h2 id="ai-validation">AI-assisted validation and human review</h2>
+        <p>I used ChatGPT and Claude Code to compare designs for the CFX handoff, and Codex to review transformation options and suggest pipeline checks. When an AI-assisted review counted 13 intermediate columns, I questioned the result and checked the member handoffs. One earlier count excluded a CFX column because its values could not be used directly in the final seasonal baseline. The column still belonged in the submission count, so I corrected the documentation.</p>
+        <div class="orlando-correction">
+          <p class="orlando-count"><span class="sr-only">From </span>13 <span aria-hidden="true">→</span><span class="sr-only"> to </span> 14</p>
+          <p><strong>Submitted intermediate columns</strong><br>Counted from the team handoffs. The final warehouse schema has its own column count.</p>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="limitations">
+        <h2 id="limitations">Limitations and takeaways</h2>
+        <ul class="case-study-limitations">
+          <li>Monthly aggregation smooths over disruptions lasting only a few days.</li>
+          <li>The short observation period and flagged-month exclusions limit how broadly the correlations apply.</li>
+          <li>Completeness, agreement between tables, and accuracy at the source are distinct checks.</li>
+        </ul>
+        <p>This project taught me to document the population behind each metric. A handoff count, a warehouse column count, and an analysis sample each answer a different question.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="sources">
+        <h2 id="sources">Public data sources</h2>
+        <ul class="case-study-limitations">
+          <li><a href="https://www.cfxway.com/agency-information/investor-relations/reports-policies/statistical-reports/">Central Florida Expressway Authority statistical reports</a></li>
+          <li><a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo Historical Weather API</a></li>
+          <li><a href="https://data.bts.gov/Aviation/AFF-T100-Segment-Summary-By-Origin-Airport/r495-tyji">Bureau of Transportation Statistics T-100 airport activity data</a></li>
+          <li><a href="https://www.transit.dot.gov/ntd/ntd-data">Federal Transit Administration National Transit Database</a></li>
+        </ul>
       </section>
     </article>
   </main>

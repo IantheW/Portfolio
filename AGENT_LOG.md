@@ -118,3 +118,34 @@ The portfolio owner approved the source review and authorized implementation of 
 - Standardize project card layouts and cover image proportions.
 - Redesign the provisional palette without green as a primary or accent color.
 - Refine lightbox controls and mobile spacing.
+
+## Stage 3B — Orlando Transportation Data Warehouse & Analytics
+
+Implemented after approval of the supplemental source review. The portfolio owner confirmed GPT-6.2 Sol with Medium reasoning effort as the Codex interface selection. Runtime metadata for the model and reasoning effort was unavailable for independent verification.
+
+### Starting revision and sources
+
+- Fetched Portfolio `origin/main` and fast-forwarded the clean `work` branch from `03e437e` to `043f370eedd5974e57973d65aadf8a8709fd54c2`. Confirmed that the Stage 2 and Stage 3A merge commits are ancestors of the starting revision.
+- Reviewed the original team repository read-only, using the milestone assignments, member notebooks and handoffs, revision history, warehouse exports, and final analysis. Used L14, L15, the final transcript, and the presentation as supporting evidence.
+- Compared the initial and corrected CFX files. Four monthly rows were absent and an existing row had a blank total. The completed handoff has 48 recorded totals and unique month keys. All 48 match the integrated warehouse export. Verified the milestone README assignment and revisions, the presentation assignment, and the intermediate-column correction against the source records.
+
+### Implementation and publication limits
+
+- Expanded the existing Orlando page with the recovery, ETL, documentation, validation, limitations, and public-provider sections. Distinguished the CFX handoff and README contribution from team integration, BigQuery work, and final SQL. Named AI assistance and described the handoff-based review that corrected the intermediate-column count.
+- Created one SVG for the original coverage chart and reused it as the Home and Work thumbnail. Built the warehouse flow and quality evidence in responsive HTML and CSS. Preserved the page architecture, typography, provisional palette, card order, approved About and contact content, and Housing Market page, images, and lightbox script.
+- Kept the validation finding qualitative. Clearance for the exact team correlations and the proposed correlation chart was not established. Omitted those coefficients, the full matrix, exact shared-schema details, and BigQuery performance figures. The simplified architecture names public data domains and the tools used. The case study contains no private repository links or original team materials. Exact CFX recovery report editions and pages remain unverified.
+
+### Verification and review
+
+- Ran Playwright Chromium across all nine routes at 320, 390, 767, 768, and 1440 px. Verified 34 internal and asset destinations, all contact URL sets, navigation and keyboard focus, card ordering, and image loads. Found no horizontal overflow, console warnings or errors, page exceptions, or failed local resources.
+- Verified 43 available totals, four absent rows, and one blank total in the SVG. Exercised all four Housing images on desktop and mobile, including dialog focus order, zoom, fit, closing, and restoration of focus. Checked all four direct-image fallbacks with JavaScript disabled. Compared About, Housing files, shared lightbox JavaScript, and all nine footers with the starting revision.
+- Captured ten desktop and mobile screenshots covering Orlando, Home, Work, About, and the contact footer. The gallery and application returned HTTP 200 inside the private Cloud preview on port 3000. The outbound proxy blocked live checks of the owner-facing preview URL, the four provider URLs, and LinkedIn. Provider and contact destinations were checked against the source records and approved markup. GitHub returned HTTP 200. The preview needs a manual restart after Cloud wake because the launcher could not write restart state.
+- `git diff --check` and `node --check assets/js/main.js` passed before manual review.
+
+### Stage 3B final acceptance
+
+- The portfolio owner reported that all seven manual acceptance checks passed and approved finalization.
+- Fetched the latest Portfolio `main` and `work`. The local starting tip still matched `origin/main` at `043f370eedd5974e57973d65aadf8a8709fd54c2` and included the previous Stage 2 and 3A merges and the remote `work` tip.
+- Preserved the accepted Orlando content and thumbnails, project order, About page, contact links, Housing Market case study and images, shared lightbox, and provisional palette. The commit scope covers the Orlando page, Home and Work cards, shared stylesheet, new coverage SVG, and this log. Private materials, datasets, notebooks, previews, review screenshots, and temporary test files stay outside the commit.
+- Reran Playwright Chromium on all nine routes at the five review widths, for 45 page and viewport checks. All 34 internal and asset destinations, approved contact URLs, eight Housing lightbox runs, and four direct-image fallbacks passed. No horizontal overflow, browser console warnings or errors, page exceptions, or failed local resources were observed. `git diff --check` and JavaScript syntax validation passed.
+- The publication limits above remain in effect. Deferred design work includes improving the case study's information hierarchy, standardizing card and cover proportions, revisiting the provisional palette, and refining lightbox controls and mobile spacing.
