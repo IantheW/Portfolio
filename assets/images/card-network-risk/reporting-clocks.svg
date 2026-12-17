@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-labelledby="title desc">
+  <title id="title">Payment risk reporting clocks</title>
+  <desc id="desc">Three labeled timelines for settlements, fraud reports, and disputes feed a common risk calculation.</desc>
+  <rect width="1000" height="400" fill="#f1f1ed"/>
+  <g fill="#fff" stroke="#c6cac7" stroke-width="2">
+    <rect x="44" y="43" width="620" height="88" rx="10"/>
+    <rect x="44" y="156" width="620" height="88" rx="10"/>
+    <rect x="44" y="269" width="620" height="88" rx="10"/>
+    <rect x="744" y="126" width="212" height="148" rx="10"/>
+  </g>
+  <g fill="#28322f" font-family="system-ui, sans-serif" font-size="32">
+    <text x="69" y="98">Settlements</text>
+    <text x="69" y="211">Fraud reports</text>
+    <text x="69" y="324">Disputes</text>
+    <text x="850" y="191" text-anchor="middle">Risk</text>
+    <text x="850" y="231" text-anchor="middle">calculation</text>
+  </g>
+  <g fill="none" stroke="#63716b" stroke-width="3">
+    <path d="M330 87h290m-290 113h290m-290 113h290" stroke-dasharray="6 7"/>
+    <path d="M664 87h39v226h-39m0-113h80m-11-9 11 9-11 9"/>
+  </g>
+  <g fill="#46534f">
+    <circle cx="391" cy="87" r="10"/>
+    <circle cx="480" cy="200" r="10"/>
+    <circle cx="569" cy="313" r="10"/>
+  </g>
+</svg>
