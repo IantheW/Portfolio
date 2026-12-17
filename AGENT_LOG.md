@@ -105,7 +105,7 @@ The portfolio owner approved the source review and authorized implementation of 
 
 ### Stage 3A final acceptance
 
-- Finalization used Codex (GPT-6). The configured reasoning effort was not exposed to this session.
+- The portfolio owner confirmed that the Codex interface was set to GPT-6.2 Sol with Medium reasoning effort for this Stage 3A session. Runtime metadata for the model and reasoning effort was unavailable for independent verification.
 - Fetched `origin/main` before finalization. The starting `main` and local `work` tips both matched `477041f6ada7c55935e33ecf3053d37b7b3b2b00`, the Stage 2 merge, with no subsequent main commits to incorporate. Reviewed the full diff and confirmed the approved About page and the five other project detail pages match main. The Stage 2 About page and all nine contact footers matched the merged version.
 - The four independently verified findings are Davis's $889,000 median from 941 price-qualified sales, the 1.65% drop in the overall mean after excluding 71 sales while the median held at $410,000 and Athens fell from 9th to 11th, the 7.55% Illinois Urbana-Champaign median increase from 2024 to 2025 alongside declines at UNC–Chapel Hill and UC Davis, and 1,913 matching Illinois Urbana-Champaign sales with a 2.7-mile median distance under the default budget and bedroom criteria.
 - The owner reported that all manual acceptance checks passed. These covered the case study content and analytical findings, desktop and mobile layouts, Home and Work cards, Tools & Methods, personal contribution and AI-assisted development attribution, development and validation descriptions, all eight lightbox interaction checks, and preservation of the Stage 2 About page and contact information.
