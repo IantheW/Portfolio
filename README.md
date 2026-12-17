@@ -1,22 +1,26 @@
 # Siyu Wang | Portfolio
 
-This professional portfolio supports job applications and the ACCY 593 Graduate Portfolio Project. Future pages will present academic projects, professional experience, and analytical work to recruiters and hiring managers across roles.
+This professional portfolio supports job applications and the ACCY 593 Graduate Portfolio Project. It presents selected academic projects and analytical work alongside a brief About page.
 
 ## Structure
 
 The site uses plain HTML, CSS, and vanilla JavaScript with no build step or dependencies.
 
-- `index.html` is the English homepage. Add future HTML pages alongside it.
+- `index.html` introduces Siyu and lists selected projects.
+- `work/index.html` lists the confirmed projects. Each project has an HTML detail page in `work/`.
+- `about/index.html` contains the introduction, education, experience, and skills sections.
 - `assets/css/main.css` provides shared, responsive styles.
 - `assets/js/main.js` is reserved for shared interactions.
 - `.nojekyll` disables Jekyll processing on GitHub Pages.
 - `AGENT_LOG.md` records development sessions and decisions.
 
-Use relative paths such as `assets/css/main.css` and `index.html` on each page so links stay under `/Portfolio/`.
+Use directory-relative URLs so links stay under `/Portfolio/`. The homepage loads `assets/css/main.css`, while pages one level deeper load `../assets/css/main.css`. Every page has the same header and contact footer.
+
+To add a project, copy an existing detail page in `work/` and add its project card to `work/index.html`. Add a card to the homepage only if the project is featured. Update the navigation and footer across all pages when their shared content changes.
 
 ## Local testing
 
-From the parent of the Portfolio directory, run `python3 -m http.server 8000 --bind 127.0.0.1`. Visit http://127.0.0.1:8000/Portfolio/ and check the heading and asset requests at mobile and desktop widths. Stop the server with Ctrl+C.
+From the parent of the Portfolio directory, run `python3 -m http.server 3000 --bind 127.0.0.1`. Visit http://127.0.0.1:3000/Portfolio/ and check navigation, project layouts, asset requests, and the browser console at mobile and desktop widths. Stop the server with Ctrl+C.
 
 ## GitHub Pages
 
