@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400">
+<defs><linearGradient id="bg" x2="1" y2=".8"><stop stop-color="#B7BDCD"/>
+<stop offset="1" stop-color="#7A8AAC"/>
+</linearGradient><linearGradient id="blue" x2="1" y2=".8"><stop stop-color="#7A8AAC"/>
+<stop offset="1" stop-color="#292431"/>
+</linearGradient><linearGradient id="rose" x2="1" y2=".8"><stop stop-color="#bc7383"/>
+<stop offset="1" stop-color="#6f334c"/>
+</linearGradient><linearGradient id="white" x2="1" y2=".8"><stop stop-color="#F8F6F8"/>
+<stop offset="1" stop-color="#B7BDCD"/>
+</linearGradient>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.4" fill="#495778" stroke="none" stroke-width="1"/>
+</pattern></defs>
+<rect width="860" height="400" fill="url(#bg)"/>
+
+<circle cx="401" cy="201" r="158" fill="url(#blue)" stroke="none" stroke-width="1"/>
+<path d="M401 201V43A158 158 0 0 1 559 201Z" fill="url(#rose)" stroke="none" stroke-width="1" />
+<path d="M418 184V26A158 158 0 0 1 576 184Z" fill="#F8F6F8" stroke="none" stroke-width="1" />
+<circle cx="401" cy="201" r="83" fill="#E7E3E9" stroke="none" stroke-width="1"/>
+<circle cx="401" cy="201" r="66" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<path d="M890 28 Q20 74 73 420" fill="none" stroke="#F8F6F8" stroke-width="2" />
+<path d="M890 40 Q51 83 118 420" fill="none" stroke="#F8F6F8" stroke-width="2" />
+<path d="M890 52 Q82 92 163 420" fill="none" stroke="#F8F6F8" stroke-width="2" />
+<path d="M890 64 Q113 101 208 420" fill="none" stroke="#F8F6F8" stroke-width="2" />
+<path d="M890 76 Q144 110 253 420" fill="none" stroke="#8E4D60" stroke-width="7" />
+<path d="M890 88 Q175 119 298 420" fill="none" stroke="#F8F6F8" stroke-width="2" />
+<path d="M890 100 Q206 128 343 420" fill="none" stroke="#F8F6F8" stroke-width="2" />
+<path d="M890 112 Q237 137 388 420" fill="none" stroke="#F8F6F8" stroke-width="2" />
+<path d="M890 124 Q268 146 433 420" fill="none" stroke="#F8F6F8" stroke-width="2" />
+<path d="M53 378 776 33" fill="none" stroke="#292431" stroke-width="2" />
+<circle cx="644" cy="96" r="13" fill="#8E4D60" stroke="#F8F6F8" stroke-width="4"/>
+<g transform="translate(167 124) scale(25)"><path d="M0 -1 Q.05 -.06 1 0 Q.05 .06 0 1 Q-.05 .06 -1 0 Q-.05 -.06 0 -1" fill="#F8F6F8" stroke="none" stroke-width="1" />
+</g></svg>

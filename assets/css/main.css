@@ -335,7 +335,7 @@ a:is(:hover, :focus-visible) .link-title,
   position: relative;
   display: grid;
   aspect-ratio: 2.15;
-  padding: clamp(0.65rem, 2.35vw, 1.55rem);
+  min-width: 0;
   overflow: hidden;
   border-radius: clamp(0.45rem, 0.85vw, 0.75rem);
   background: linear-gradient(155deg, var(--cover-surface), var(--surface));
@@ -348,7 +348,7 @@ a:is(:hover, :focus-visible) .link-title,
   box-shadow: 0 1rem 1.9rem -1.25rem var(--elevation);
 }
 
-.project-cover :is(img, .cover-art) {
+.project-cover img {
   display: block;
   width: 100%;
   max-width: 100%;
@@ -362,19 +362,13 @@ a:is(:hover, :focus-visible) .link-title,
   transition: transform 220ms ease;
 }
 
-.project-cover .housing-card-cover { object-fit: cover; object-position: center 76%; }
+.writing-art { overflow: hidden; }
+.writing-art img { display: block; width: 100%; height: auto; }
 
-.project-cover .cover-art use { pointer-events: none; }
-.cover-process { --cover-surface: color-mix(in srgb, var(--secondary) 35%, var(--surface)); }
-.cover-risk { --cover-surface: color-mix(in srgb, var(--main) 14%, var(--surface)); }
-.cover-finance { --cover-surface: color-mix(in srgb, var(--main) 20%, var(--surface)); }
-
-.project-cover.cover-chart { padding-block: clamp(0.34rem, 1.25vw, 0.78rem); }
-.source-cover { --cover-surface: color-mix(in srgb, var(--main) 12%, var(--surface)); }
 .project-pointer, .project-cover-note { display: none; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-cover[data-cover-hover] :is(img, .cover-art) { transform: translateY(-0.22rem) scale(1.055); }
+  .project-cover[data-cover-hover] img { transform: translateY(-0.22rem) scale(1.055); }
 
   .project-cover-note {
     position: absolute;
@@ -437,7 +431,7 @@ a:is(:hover, :focus-visible) .link-title,
   font-size: clamp(1.65rem, 2.7vw, 2.65rem);
   line-height: 1.01;
   letter-spacing: -0.035em;
-  text-wrap: wrap;
+  text-wrap: balance;
 }
 
 .project-card a { color: inherit; text-decoration: none; }
@@ -546,7 +540,7 @@ a:is(:hover, :focus-visible) .link-title,
   padding-block: clamp(1.25rem, 2.8vw, 2rem);
 }
 
-.writing-list :is(.reflection-cover, .ai-workflow-cover) {
+.writing-list .writing-art {
   width: min(100%, 22rem);
   aspect-ratio: 2.15;
   border: 0;
@@ -780,7 +774,7 @@ a:is(:hover, :focus-visible) .link-title,
 @media (min-width: 46rem) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .writing-list article { grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr); }
-  .writing-list :is(.reflection-cover, .ai-workflow-cover) { justify-self: end; }
+  .writing-list .writing-art { justify-self: end; }
   .about-introduction, .about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
 

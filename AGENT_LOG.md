@@ -434,3 +434,37 @@ Blue Hour is the provisional starting palette. Each other option is available in
 - Tested the production markup and assets on a plain HTTP server, without the private review server's HTML injection. Chromium 156 completed all 55 page and width combinations at 320, 390, 767, 768, and 1440 px. The checks found no horizontal overflow, image or cover containment errors, browser console errors, or automated axe A/AA findings. Both final font families loaded. The eight approved detail articles retained their wording, anchors, and links. Validated 216 local references, including 43 distinct internal destinations and the SVG symbols. The lowest checked normal-text contrast was 4.76:1.
 - The production interaction checks covered the entrance and skip, magnetic CTA, cursor dot, animated arrows, covers, Grid/List persistence, interest-category switching, evidence lightboxes, native collapsible sections, keyboard focus, reduced motion, and JavaScript-disabled fallback. Stationary and slow-pointer checks found no gallery flicker. Contact stayed in place on category switches. The page reveal ran in Chromium, which sometimes used ordinary navigation for an emulated touch transition. Navigation and Back remained functional.
 - Four external GitHub links returned HTTP 200. The Cloud proxy blocked direct checks of the other 13 existing external destinations. GitHub reported a successful deployment for the linked housing explorer, though its live URL could not be verified directly here. Physical phones and other browser engines were outside the final run.
+
+## Design Round 2 — Visual assets and editorial polish
+
+**Manually approved for commit and pull request.** Fetched origin/main and verified HEAD matched 56f9b24c016d11c59acca34a4fb91b659382df45. Merge history through PR #13 contains Stages 1–4B and Round 1. Baseline includes Home, Portfolio, About, six projects and two reflections. The additional simplification pass was canceled. Restored all eight approved Round 2 covers from the saved set and verified byte equality. Checksums for all 60 non-cover files matched the validated implementation before this log update, including both corrected finance PNGs.
+
+### Editorial decisions and inventory
+
+Kept Blue Hour, Cormorant Garamond, Manrope, page backgrounds, profile, pointer, CTA, gallery, navigation, URLs and featured order. Home now says “Featured Projects” and retains “View full portfolio”. The eight original decorative SVGs in assets/images/covers share an 860 × 400 viewBox. They are conceptual illustrations without reported data. The four featured covers are reused on Home. Shared evidence.css handles chart paper, accessible enlarge links, captions, tabular numerals and responsive workflow spacing.
+
+| Work item | Cover | Evidence reviewed |
+| --- | --- | --- |
+| Orlando | integration.svg | Existing monthly coverage marks and legend, new zoom link, paired recovery totals and balanced four-input / three-stage architecture |
+| College-Town Housing | neighborhood.svg | Original market-overview, explorer-comparison, price-rankings and campus-distance WebPs unchanged, shared viewer treatment |
+| Business Process | event.svg | Hypothesis matrix, early-change timing, five-step evaluation and controls with aligned labels and numbered steps |
+| Card Network Risk | signal.svg | Reporting periods, join alternatives, ratio comparison, six-step proposal and skills mapping. Retained contribution emphasis |
+| Duolingo | exposure.svg | Original SVG counts and series, two evidence tables, reconciliation workflow and scorecard |
+| Apple & Microsoft | allocation.svg | Two lossless chart exports, allocation bars, both reference tables and legends |
+| Finance reflection | exercise.svg | Three perspectives and four-step interpretation diagram |
+| AI reflection | collaboration.svg | Six-step review sequence and directional arrows |
+
+Verified all eight detail texts against the baseline after excluding viewer labels. Kept all sources, attribution, limitations and original analytical material. No analyses rerun. No changes to the portrait, nine gallery photographs or original evidence WebPs.
+
+### WebKit regression
+
+Reproduced the submitted iPhone symptom on the saved baseline with WebKitGTK 2.52.6 at 390 × 844. Only finance-cover.svg and finance.svg used SVG masks. Their external symbols layered full-size rectangles with embedded PNG alpha masks. WebKit painted the last series-accent rectangle without its mask. Removing only mask attributes in a Chromium response override yielded the same uniform #704152 on all three. The original layers have no gradient, clipping path or fill-rule dependency. The color variable resolved correctly. The defect occurs without hover or any viewer overlay.
+
+The new cover is a standalone, explicitly colored SVG. Exported the working baseline Chromium chart renders at native 1078 × 858 into opportunity-set-blue-hour.png and security-market-line-blue-hour.png. Both inline images and lightbox links use these lossless pixels. Kept descriptions, axes, line styles, points, annotations, chart legends and units. The two old masked sprites remain unreferenced for provenance. Inspected both corrected charts, the cover and both viewers in WebKitGTK and Chromium. Additional WebKit mobile captures cover the other projects and reflections. No other SVG uses this mask technique.
+
+### Regression results and limits
+
+- Chromium checked all 11 pages at 320, 390, 767, 768 and 1440 CSS px with reduced motion and details expanded. All 55 layouts fit the viewport. All page images with sources decoded. No console errors or uncaught exceptions. Examined browser screenshots of all detail figures, tables and covers. The AI workflow’s first two pseudo-elements extend into 28 px gaps at 768 and 1440. Their measured bounds stay between boxes.
+- All eight viewer links passed keyboard opening, zoom, fit, Escape and focus return across five widths (40 checks). Grid/List, gallery switching, navigation and contact anchors passed at all widths. Normal-motion desktop checks covered the profile entrance, skip, magnetic CTA and all ten project hover targets.
+- Sample WCAG contrast ratios were 11.91 to 1 for ink on paper, 4.90 to 1 for accent on paper and 7.59 to 1 for series accent on chart paper. Dense charts and authentic screenshots may need zoom on small screens. No physical iOS Safari or full screen-reader audit. Device confirmation remains pending after approved deployment.
+- Removed temporary review files and test artifacts. Physical iPhone Safari verification of the portfolio cover, efficient frontier and CAPM chart remains pending after deployment. Merge and Design Round 3 are outside this approval.
