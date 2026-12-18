@@ -5,33 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Siyu Wang</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <script src="../assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/palettes.css?v=blue-hour">
+  <link rel="stylesheet" href="../assets/css/main.css?v=blue-hour">
+  <script src="../assets/js/main.js?v=interactions-1" defer></script>
 </head>
-<body>
+<body class="page-about">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-name" href="../">Siyu Wang</a>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="../work/">Work</a></li>
+          <li><a href="../work/">Portfolio</a></li>
           <li><a href="../about/" aria-current="page">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact"><span class="link-title">Contact</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main class="container" id="main-content" tabindex="-1">
     <header class="page-heading">
-      <h1>About Me</h1>
+      <h1>About</h1>
     </header>
     <div class="about-sections">
       <div class="about-introduction">
-        <p>Hi, I'm Siyu.</p>
-        <p>I'm currently pursuing a master's degree in Business Analytics at the University of Illinois Urbana-Champaign, where I also earned my bachelor's degree in Economics.</p>
-        <p>I'm interested in how data can help us better understand business and financial problems. My work explores different areas of analytics, including data engineering, business processes, financial analysis, and risk analytics.</p>
-        <p>Through my projects, I've learned the importance of asking the right questions, understanding the data, validating results, and communicating findings clearly. I enjoy the process of turning data into meaningful insights while continuing to explore new tools, methods, and areas of interest.</p>
+        <p class="about-greeting">Hi, I’m <em>Siyu.</em></p>
+        <div class="about-copy">
+          <p>I'm currently pursuing a master's degree in Business Analytics at the University of Illinois Urbana-Champaign, where I also earned my bachelor's degree in Economics.</p>
+          <p>I'm interested in how data can help us better understand business and financial problems. My work explores different areas of analytics, including data engineering, business processes, financial analysis, and risk analytics.</p>
+          <p>Through my projects, I've learned the importance of asking the right questions, understanding the data, validating results, and communicating findings clearly. I enjoy the process of turning data into meaningful insights while continuing to explore new tools, methods, and areas of interest.</p>
+        </div>
       </div>
       <section class="about-section" aria-labelledby="education">
         <h2 id="education">Education</h2>
@@ -127,8 +130,8 @@
       <h2 id="contact-heading">Contact</h2>
       <ul class="contact-links" role="list">
         <li><a href="mailto:siyuw4@illinois.edu">siyuw4@illinois.edu</a></li>
-        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366">LinkedIn</a></li>
-        <li><a href="https://github.com/IantheW">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366"><span class="link-title">LinkedIn</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
+        <li><a href="https://github.com/IantheW"><span class="link-title">GitHub</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
       </ul>
     </div>
   </footer>

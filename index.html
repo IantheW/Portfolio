@@ -5,65 +5,151 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Siyu Wang | Portfolio</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/css/main.css?v=revenue-layout">
-  <script src="./assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/palettes.css?v=blue-hour">
+  <link rel="stylesheet" href="./assets/css/main.css?v=blue-hour">
+  <link rel="stylesheet" href="./assets/css/profile.css?v=3">
+  <link rel="stylesheet" href="./assets/css/gallery.css">
+  <script src="./assets/js/main.js?v=interactions-1" defer></script>
+  <script src="./assets/js/profile.js?v=3" defer></script>
+  <script src="./assets/js/gallery.js" defer></script>
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-name" href="./" aria-current="page">Siyu Wang</a>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="./work/">Work</a></li>
+          <li><a href="./work/">Portfolio</a></li>
           <li><a href="./about/">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact"><span class="link-title">Contact</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main class="container" id="main-content" tabindex="-1">
-    <section class="hero" aria-labelledby="intro-heading">
-      <h1 id="intro-heading">Hi, I'm Siyu.</h1>
-      <p class="intro">I'm a Business Analytics graduate student at the University of Illinois Urbana-Champaign, with a background in economics and an interest in data, business, and finance.</p>
-      <a class="text-link" href="about/">More about me <span aria-hidden="true">→</span></a>
+    <section class="profile-hero" aria-labelledby="intro-heading">
+      <div class="profile-stage">
+        <div class="profile-paper" aria-hidden="true"></div>
+        <div class="profile-copy">
+          <div class="profile-identity" data-expands>
+            <p class="eyebrow profile-field">Business Analytics graduate student</p>
+            <h1 id="intro-heading">Siyu <em>Wang</em></h1>
+            <p class="profile-university">University of Illinois<br>Urbana-Champaign</p>
+          </div>
+          <p class="intro profile-intro" data-profile-reveal>With a background in economics, I’m interested in how data informs business and finance.</p>
+          <div class="hero-actions">
+            <a class="primary-link profile-action" href="work/" data-expands><span class="profile-button-face"><span class="link-title">Explore Portfolio</span> <svg class="icon icon-arrow-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-right"></use></svg></span></a>
+            <a class="text-link profile-about" href="about/" data-profile-reveal><span class="link-title">More about me</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-up-right"></use></svg></a>
+          </div>
+        </div>
+        <div class="profile-visual" data-expands>
+          <img class="profile-portrait" src="./assets/images/portrait.webp"
+            width="2048" height="1365" alt="Professional portrait of Siyu Wang" fetchpriority="high">
+        </div>
+      </div>
+      <button class="profile-skip" type="button" hidden>Skip animation</button>
     </section>
-    <section aria-labelledby="selected-work-heading">
+    <section class="selected-work" aria-labelledby="selected-work-heading">
       <div class="section-header">
         <h2 id="selected-work-heading">Selected Work</h2>
-        <a class="text-link" href="work/">View All Work <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="work/"><span class="link-title">View full portfolio</span> <svg class="icon icon-arrow-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-right"></use></svg></a>
       </div>
       <ul class="project-grid" role="list">
-      <li class="project-card">
-        <article>
-          <img class="orlando-card-cover" src="assets/images/orlando-transportation/monthly-coverage.svg" width="520" height="194" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="">
-          <h3><a href="work/orlando-transportation-data-warehouse.html">Orlando Transportation Data Warehouse &amp; Analytics</a></h3>
-          <p class="project-summary">ETL and dimensional modeling for Orlando transportation analytics, including recovery of missing expressway data.</p>
-        </article>
-      </li>
-      <li class="project-card">
-        <article>
-          <img class="housing-card-cover" src="assets/images/housing-market/market-overview.webp" alt="U.S. college-town map from the original Market Explorer.">
-          <h3><a href="work/college-town-housing-market.html">College-Town Housing Market Analysis</a></h3>
-          <p class="project-summary">An interactive study of home prices, sale timing, and affordability across 18 U.S. college towns.</p>
-        </article>
-      </li>
-      <li class="project-card">
-        <article>
-          <img class="revenue-card-cover" src="assets/images/business-process-analytics/early-price-change.webp" width="1000" height="400" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="Early price-change investigation from item creation to an open pricing hypothesis">
-          <h3><a href="work/business-process-analytics.html">Business Process Analytics &amp; Optimization</a></h3>
-          <p class="project-summary">An object-centric process mining investigation of revenue risk, from testing price-change hypotheses to proposing KPIs for business decisions.</p>
-        </article>
-      </li>
-      <li class="project-card">
-        <article>
-          <img class="risk-card-cover" src="assets/images/card-network-risk/reporting-clocks.svg" width="1000" height="400" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="Settlement, fraud report, and dispute timelines feed the risk calculation">
-          <h3><a href="work/card-network-risk-analytics.html">Card Network Risk Analytics &amp; AI Agent</a></h3>
-          <p class="project-status">In Progress</p>
-          <p class="project-summary">Payment risk analytics, SQL validation, and a proposed agentic workflow for investigating objections.</p>
-        </article>
-      </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover"><svg class="cover-art" viewBox="0 0 520 194" width="520" height="194" style="max-width: 100%;" aria-hidden="true"><use href="assets/images/visuals/projects.svg?v=editorial-polish#expressway-coverage"></use></svg></div>
+            <p class="eyebrow project-discipline">Analytics Engineering</p>
+            <h3><a href="work/orlando-transportation-data-warehouse.html"><span class="link-title">Orlando Transportation Data Warehouse &amp; Analytics</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-summary">ETL and dimensional modeling for Orlando transportation analytics, including recovery of missing expressway data.</p>
+          </article>
+        </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover source-cover"><img class="housing-card-cover" src="assets/images/housing-market/market-overview.webp" loading="lazy" decoding="async" style="max-width: 100%;" alt="U.S. college-town map from the original Market Explorer."></div>
+            <p class="eyebrow project-discipline">Data Visualization</p>
+            <h3><a href="work/college-town-housing-market.html"><span class="link-title">College-Town Housing Market Analysis</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-summary">An interactive study of home prices, sale timing, and affordability across 18 U.S. college towns.</p>
+          </article>
+        </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover cover-process"><svg class="cover-art" viewBox="0 0 1000 400" width="1000" height="400" style="max-width: 100%;" role="img" aria-label="Early price-change investigation from item creation to an open pricing hypothesis"><use href="assets/images/visuals/projects.svg?v=editorial-polish#early-price-change"></use></svg></div>
+            <p class="eyebrow project-discipline">Process Mining</p>
+            <h3><a href="work/business-process-analytics.html"><span class="link-title">Business Process Analytics &amp; Optimization</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-summary">An object-centric process mining investigation of revenue risk, from testing price-change hypotheses to proposing KPIs for business decisions.</p>
+          </article>
+        </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover cover-risk"><svg class="cover-art" viewBox="0 0 1000 400" width="1000" height="400" style="max-width: 100%;" role="img" aria-label="Settlement, fraud report, and dispute timelines feed the risk calculation"><use href="assets/images/visuals/projects.svg?v=editorial-polish#reporting-clocks"></use></svg></div>
+            <p class="eyebrow project-discipline">Risk Analytics</p>
+            <h3><a href="work/card-network-risk-analytics.html"><span class="link-title">Card Network Risk Analytics &amp; AI Agent</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-status">In Progress</p>
+            <p class="project-summary">Payment risk analytics, SQL validation, and a proposed agentic workflow for investigating objections.</p>
+          </article>
+        </li>
       </ul>
+    </section>
+    <section class="beyond-analytics" aria-labelledby="beyond-heading">
+      <div class="beyond-heading">
+        <h2 id="beyond-heading">Beyond <em>Analytics</em></h2>
+        <p>Outside of data and finance, I enjoy exploring art, discovering new places, and finding inspiration in colors, spaces, books, and films.</p>
+      </div>
+      <div class="beyond-gallery">
+        <div class="interest-controls" hidden>
+          <div class="interest-options" role="group" aria-label="Personal interests">
+            <button type="button" aria-pressed="true" aria-controls="interest-art">Art &amp; Design</button>
+            <button type="button" aria-pressed="false" aria-controls="interest-places">Places &amp; Perspectives</button>
+            <button type="button" aria-pressed="false" aria-controls="interest-stories">Stories &amp; Details</button>
+          </div>
+          <div class="interest-descriptions">
+            <p class="interest-description" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="interest-panels">
+          <section class="interest-panel" id="interest-art" aria-label="Art &amp; Design">
+            <div class="interest-panel-copy">
+              <h3>Art &amp; Design</h3>
+              <p>Art, exhibitions, and the beauty of visual expression.</p>
+            </div>
+            <div class="interest-collage interest-collage--art">
+              <img class="interest-lead" src="./assets/images/beyond-analytics/photo-07.webp" width="1080" height="1086" alt="A person in a dark dress stands in front of a deep-blue circular artwork." loading="lazy" decoding="async">
+              <div class="interest-companions">
+                <img src="./assets/images/beyond-analytics/photo-14.webp" width="1512" height="1080" alt="An installation of hanging cords and small lamps above wooden stools." loading="lazy" decoding="async">
+                <img src="./assets/images/beyond-analytics/photo-15.webp" width="1080" height="1440" alt="A visitor stands near a large red artwork in a white gallery." loading="lazy" decoding="async">
+              </div>
+            </div>
+          </section>
+          <section class="interest-panel" id="interest-places" aria-label="Places &amp; Perspectives">
+            <div class="interest-panel-copy">
+              <h3>Places &amp; Perspectives</h3>
+              <p>New places, unfamiliar streets, and different perspectives.</p>
+            </div>
+            <div class="interest-collage interest-collage--places">
+              <img class="interest-lead" src="./assets/images/beyond-analytics/photo-20.webp" width="1080" height="1513" alt="A figure looks toward water and greenery through an arched stone opening." loading="lazy" decoding="async">
+              <div class="interest-companions">
+                <img src="./assets/images/beyond-analytics/photo-02.webp" width="1440" height="1080" alt="A red streetcar passes cars and palm trees on a city street." loading="lazy" decoding="async">
+                <img src="./assets/images/beyond-analytics/photo-04.webp" width="1440" height="1080" alt="A person reaches toward the water beside a green, tree-lined shore." loading="lazy" decoding="async">
+                <img src="./assets/images/beyond-analytics/photo-13.webp" width="1080" height="1512" alt="An upward view of balconies with plants against a blue sky." loading="lazy" decoding="async">
+              </div>
+            </div>
+          </section>
+          <section class="interest-panel" id="interest-stories" aria-label="Stories &amp; Details">
+            <div class="interest-panel-copy">
+              <h3>Stories &amp; Details</h3>
+              <p>Books, films, and the little things that catch my attention.</p>
+            </div>
+            <div class="interest-collage interest-collage--stories">
+              <img class="interest-lead" src="./assets/images/beyond-analytics/photo-16.webp" width="1080" height="1080" alt="An open illustrated book lies on a table beside other books." loading="lazy" decoding="async">
+              <div class="interest-companions">
+                <img src="./assets/images/beyond-analytics/photo-11.webp" width="1080" height="1080" alt="Books and a small figurine sit beneath the word LOUNGE on a wall." loading="lazy" decoding="async">
+              </div>
+            </div>
+          </section>
+          <p class="interest-photo-help" id="interest-photo-help" hidden>Select a photo to bring it forward.</p>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer" id="contact" aria-labelledby="contact-heading" tabindex="-1">
@@ -71,8 +157,8 @@
       <h2 id="contact-heading">Contact</h2>
       <ul class="contact-links" role="list">
         <li><a href="mailto:siyuw4@illinois.edu">siyuw4@illinois.edu</a></li>
-        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366">LinkedIn</a></li>
-        <li><a href="https://github.com/IantheW">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366"><span class="link-title">LinkedIn</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
+        <li><a href="https://github.com/IantheW"><span class="link-title">GitHub</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="./assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
       </ul>
     </div>
   </footer>

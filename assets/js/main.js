@@ -33,6 +33,7 @@ if (evidenceLinks.length && typeof HTMLDialogElement !== 'undefined' &&
   const fitButton = dialog.querySelector('[data-fit]');
   const viewport = dialog.querySelector('.image-lightbox-viewport');
   const image = dialog.querySelector('img');
+  let chart;
   const caption = dialog.querySelector('.image-lightbox-caption');
   const scale = dialog.querySelector('.image-lightbox-scale');
   const message = dialog.querySelector('.image-lightbox-message');
@@ -44,9 +45,10 @@ if (evidenceLinks.length && typeof HTMLDialogElement !== 'undefined' &&
   let drag;
 
   function updateControls() {
-    zoomOutButton.setAttribute('aria-disabled', String(image.hidden || zoomIndex === 0));
-    zoomInButton.setAttribute('aria-disabled', String(image.hidden || zoomIndex === zoomLevels.length - 1));
-    fitButton.setAttribute('aria-disabled', String(image.hidden || zoomIndex === 0));
+    const isLoading = !chart && image.hidden;
+    zoomOutButton.setAttribute('aria-disabled', String(isLoading || zoomIndex === 0));
+    zoomInButton.setAttribute('aria-disabled', String(isLoading || zoomIndex === zoomLevels.length - 1));
+    fitButton.setAttribute('aria-disabled', String(isLoading || zoomIndex === 0));
   }
 
   function centerOf(axisOffset, visibleSize, scrollSize) {
@@ -54,13 +56,16 @@ if (evidenceLinks.length && typeof HTMLDialogElement !== 'undefined' &&
   }
 
   function sizeImage() {
-    if (!dialog.open || image.hidden || !image.naturalWidth) return;
+    const visual = chart || image;
+    const width = chart ? chart.viewBox.baseVal.width : image.naturalWidth;
+    const height = chart ? chart.viewBox.baseVal.height : image.naturalHeight;
+    if (!dialog.open || (!chart && image.hidden) || !width || !height) return;
     const centerX = centerOf(viewport.scrollLeft, viewport.clientWidth, viewport.scrollWidth);
     const centerY = centerOf(viewport.scrollTop, viewport.clientHeight, viewport.scrollHeight);
-    const fit = Math.min(viewport.offsetWidth / image.naturalWidth,
-      viewport.offsetHeight / image.naturalHeight, 1);
+    const fit = Math.min(viewport.offsetWidth / width,
+      viewport.offsetHeight / height, 1);
     const imageScale = fit * zoomLevels[zoomIndex];
-    image.style.width = `${image.naturalWidth * imageScale}px`;
+    visual.style.width = `${width * imageScale}px`;
     viewport.toggleAttribute('data-enlarged', zoomIndex > 0);
     viewport.scrollTo({
       left: centerX * viewport.scrollWidth - viewport.clientWidth / 2,
@@ -73,7 +78,7 @@ if (evidenceLinks.length && typeof HTMLDialogElement !== 'undefined' &&
   }
 
   function setZoom(nextIndex) {
-    if (image.hidden) return;
+    if (!chart && image.hidden) return;
     zoomIndex = Math.max(0, Math.min(nextIndex, zoomLevels.length - 1));
     sizeImage();
   }
@@ -87,6 +92,8 @@ if (evidenceLinks.length && typeof HTMLDialogElement !== 'undefined' &&
     viewport.removeAttribute('data-dragging');
     image.hidden = true;
     image.removeAttribute('src');
+    chart?.remove();
+    chart = undefined;
   });
 
   dialog.addEventListener('keydown', (event) => {
@@ -123,7 +130,16 @@ if (evidenceLinks.length && typeof HTMLDialogElement !== 'undefined' &&
       document.body.style.setProperty('--image-lightbox-page-top', `${-pagePosition.top}px`);
       document.body.classList.add('image-lightbox-open');
       dialog.showModal();
-      image.src = link.href;
+      const sourceChart = link.querySelector('svg.visual-chart');
+      if (sourceChart) {
+        chart = sourceChart.cloneNode(true);
+        chart.removeAttribute('style');
+        message.hidden = true;
+        image.before(chart);
+        sizeImage();
+      } else {
+        image.src = link.href;
+      }
     });
   });
 
@@ -147,7 +163,7 @@ if (evidenceLinks.length && typeof HTMLDialogElement !== 'undefined' &&
   // Touch and trackpad users can pan with native scrolling. Add mouse dragging.
   viewport.addEventListener('pointerdown', (event) => {
     if (event.pointerType !== 'mouse' || event.button !== 0 ||
-        event.target !== image || !viewport.hasAttribute('data-enlarged')) return;
+        !event.target.closest("img, svg.visual-chart") || !viewport.hasAttribute('data-enlarged')) return;
 
     drag = {
       id: event.pointerId, x: event.clientX, y: event.clientY,
@@ -167,4 +183,96 @@ if (evidenceLinks.length && typeof HTMLDialogElement !== 'undefined' &&
     drag = undefined;
     viewport.removeAttribute('data-dragging');
   });
+}
+
+const projectGrid = document.querySelector('.project-grid');
+
+if (projectGrid) {
+  const pointerMedia = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const marker = document.createElement('span');
+  marker.className = 'project-pointer';
+  marker.setAttribute('aria-hidden', 'true');
+  marker.hidden = true;
+  document.body.append(marker);
+  let activeCover;
+
+  projectGrid.querySelectorAll('.project-card').forEach(card => {
+    const note = document.createElement('span');
+    note.className = 'project-cover-note';
+    note.setAttribute('aria-hidden', 'true');
+    const summary = document.createElement('span');
+    summary.textContent = card.querySelector('.project-summary').textContent;
+    const arrow = card.querySelector('h3 .icon').cloneNode(true);
+    arrow.setAttribute('class', 'project-cover-arrow');
+    note.append(summary, arrow);
+    card.querySelector('.project-cover').append(note);
+  });
+
+  function hideMarker() {
+    activeCover?.removeAttribute('data-cover-hover');
+    activeCover = undefined;
+    marker.hidden = true;
+  }
+
+  projectGrid.addEventListener('pointermove', event => {
+    if (!pointerMedia.matches || event.pointerType !== 'mouse' || event.buttons) {
+      hideMarker();
+      return;
+    }
+    const cover = event.target.closest('.project-card')?.querySelector('.project-cover');
+    const bounds = cover?.getBoundingClientRect();
+    if (!bounds || event.clientX < bounds.left || event.clientX >= bounds.right ||
+        event.clientY < bounds.top || event.clientY >= bounds.bottom) {
+      hideMarker();
+      return;
+    }
+    if (activeCover !== cover) {
+      hideMarker();
+      activeCover = cover;
+      cover.dataset.coverHover = '';
+    }
+    marker.style.setProperty('--pointer-x', `${event.clientX + 15}px`);
+    marker.style.setProperty('--pointer-y', `${event.clientY + 14}px`);
+    marker.hidden = false;
+  });
+  projectGrid.addEventListener('pointerleave', hideMarker);
+  projectGrid.addEventListener('pointerdown', hideMarker);
+  window.addEventListener('scroll', hideMarker, { passive: true });
+  window.addEventListener('blur', hideMarker);
+  pointerMedia.addEventListener('change', hideMarker);
+}
+
+const viewControls = document.querySelector('.project-views');
+
+if (viewControls && projectGrid) {
+  const views = [...viewControls.querySelectorAll('button')];
+  const projects = viewControls.closest('.portfolio-projects');
+  const storageKey = 'siyu-project-view';
+
+  function setView(view) {
+    projects.dataset.view = view;
+    views.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+  }
+
+  try {
+    if (sessionStorage.getItem(storageKey) === 'list') setView('list');
+  } catch {
+    // Grid is the default when storage is unavailable.
+  }
+
+  viewControls.addEventListener('click', event => {
+    const view = event.target.closest('button')?.dataset.view;
+    if (!view || projects.dataset.view === view) return;
+    setView(view);
+    try {
+      sessionStorage.setItem(storageKey, view);
+    } catch {
+      // The control still works for the current page.
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && projectGrid.animate) {
+      projectGrid.animate([{ opacity: 0.72 }, { opacity: 1 }], { duration: 195, easing: 'ease-out' });
+    }
+  });
+
+  viewControls.hidden = false;
 }
