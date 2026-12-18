@@ -3,95 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work | Siyu Wang</title>
+  <title>Portfolio | Siyu Wang</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../assets/css/main.css?v=revenue-layout">
-  <link rel="stylesheet" href="../assets/css/finance-reflection.css">
-  <link rel="stylesheet" href="../assets/css/ai-reflection.css">
-  <script src="../assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/palettes.css?v=blue-hour">
+  <link rel="stylesheet" href="../assets/css/main.css?v=blue-hour">
+  <link rel="stylesheet" href="../assets/css/finance-reflection.css?v=palette-integration">
+  <link rel="stylesheet" href="../assets/css/ai-reflection.css?v=palette-integration">
+  <script src="../assets/js/main.js?v=interactions-1" defer></script>
 </head>
-<body>
+<body class="page-portfolio">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-name" href="../">Siyu Wang</a>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="../work/" aria-current="page">Work</a></li>
+          <li><a href="../work/" aria-current="page">Portfolio</a></li>
           <li><a href="../about/">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact"><span class="link-title">Contact</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main class="container" id="main-content" tabindex="-1">
     <header class="page-heading">
-      <h1>Work</h1>
+      <h1>Portfolio</h1>
+      <p class="intro">Case studies and reflections across data engineering, business analytics, risk, and finance.</p>
     </header>
-    <ul class="project-grid" role="list">
-      <li class="project-card">
-        <article>
-          <img class="orlando-card-cover" src="../assets/images/orlando-transportation/monthly-coverage.svg" width="520" height="194" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="">
-          <h2><a href="orlando-transportation-data-warehouse.html">Orlando Transportation Data Warehouse &amp; Analytics</a></h2>
-          <p class="project-summary">ETL and dimensional modeling for Orlando transportation analytics, including recovery of missing expressway data.</p>
-        </article>
-      </li>
-      <li class="project-card">
-        <article>
-          <img class="housing-card-cover" src="../assets/images/housing-market/market-overview.webp" alt="U.S. college-town map from the original Market Explorer.">
-          <h2><a href="college-town-housing-market.html">College-Town Housing Market Analysis</a></h2>
-          <p class="project-summary">An interactive study of home prices, sale timing, and affordability across 18 U.S. college towns.</p>
-        </article>
-      </li>
-      <li class="project-card">
-        <article>
-          <img class="revenue-card-cover" src="../assets/images/business-process-analytics/early-price-change.webp" width="1000" height="400" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="Early price-change investigation from item creation to an open pricing hypothesis">
-          <h2><a href="business-process-analytics.html">Business Process Analytics &amp; Optimization</a></h2>
-          <p class="project-summary">An object-centric process mining investigation of revenue risk, from testing price-change hypotheses to proposing KPIs for business decisions.</p>
-        </article>
-      </li>
-      <li class="project-card">
-        <article>
-          <img class="risk-card-cover" src="../assets/images/card-network-risk/reporting-clocks.svg" width="1000" height="400" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="Settlement, fraud report, and dispute timelines feed the risk calculation">
-          <h2><a href="card-network-risk-analytics.html">Card Network Risk Analytics &amp; AI Agent</a></h2>
-          <p class="project-status">In Progress</p>
-          <p class="project-summary">Payment risk analytics, SQL validation, and a proposed agentic workflow for investigating objections.</p>
-        </article>
-      </li>
-      <li class="project-card">
-        <article>
-          <img class="duolingo-card-cover" src="../assets/images/duolingo-ai/homepage-ai-mentions.webp" width="1296" height="765" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="Homepage AI mentions across five annual snapshots for Duolingo, Coursera, and Chegg.">
-          <h2><a href="duolingo-ai-exposure.html">Duolingo AI Exposure &amp; Corporate Governance</a></h2>
-          <p class="project-summary">A historical comparison of AI claims across three education companies, with cross-validated counts and proposed governance controls.</p>
-        </article>
-      </li>
-      <li class="project-card">
-        <article>
-          <img src="../assets/images/apple-microsoft/frontier-cover.webp" width="1100" height="440" style="display: block; width: 100%; max-width: 100%; height: auto;" alt="Long-only portfolio curve showing Apple, Microsoft, and the minimum-variance allocation.">
-          <h2><a href="apple-microsoft-portfolio-optimization.html">Apple &amp; Microsoft Portfolio Optimization</a></h2>
-          <p class="project-summary">Excel portfolio modeling and Python validation of historical diversification and risk-return trade-offs for Apple and Microsoft.</p>
-        </article>
-      </li>
-    </ul>
+    <section class="portfolio-projects" aria-labelledby="projects-heading">
+      <header class="section-header">
+        <h2 id="projects-heading">Projects</h2>
+        <div class="project-views" role="group" aria-label="Project view" hidden>
+          <button type="button" data-view="grid" aria-pressed="true" aria-controls="portfolio-projects">Grid</button>
+          <button type="button" data-view="list" aria-pressed="false" aria-controls="portfolio-projects">List</button>
+        </div>
+      </header>
+      <ul class="project-grid" id="portfolio-projects" role="list">
+        <li class="project-card">
+          <article>
+            <div class="project-cover"><svg class="cover-art" viewBox="0 0 520 194" width="520" height="194" style="max-width: 100%;" aria-hidden="true"><use href="../assets/images/visuals/projects.svg?v=editorial-polish#expressway-coverage"></use></svg></div>
+            <p class="eyebrow project-discipline">Analytics Engineering</p>
+            <h3><a href="orlando-transportation-data-warehouse.html"><span class="link-title">Orlando Transportation Data Warehouse &amp; Analytics</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-summary">ETL and dimensional modeling for Orlando transportation analytics, including recovery of missing expressway data.</p>
+          </article>
+        </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover source-cover"><img class="housing-card-cover" src="../assets/images/housing-market/market-overview.webp" loading="lazy" decoding="async" style="max-width: 100%;" alt="U.S. college-town map from the original Market Explorer."></div>
+            <p class="eyebrow project-discipline">Data Visualization</p>
+            <h3><a href="college-town-housing-market.html"><span class="link-title">College-Town Housing Market Analysis</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-summary">An interactive study of home prices, sale timing, and affordability across 18 U.S. college towns.</p>
+          </article>
+        </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover cover-process"><svg class="cover-art" viewBox="0 0 1000 400" width="1000" height="400" style="max-width: 100%;" role="img" aria-label="Early price-change investigation from item creation to an open pricing hypothesis"><use href="../assets/images/visuals/projects.svg?v=editorial-polish#early-price-change"></use></svg></div>
+            <p class="eyebrow project-discipline">Process Mining</p>
+            <h3><a href="business-process-analytics.html"><span class="link-title">Business Process Analytics &amp; Optimization</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-summary">An object-centric process mining investigation of revenue risk, from testing price-change hypotheses to proposing KPIs for business decisions.</p>
+          </article>
+        </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover cover-risk"><svg class="cover-art" viewBox="0 0 1000 400" width="1000" height="400" style="max-width: 100%;" role="img" aria-label="Settlement, fraud report, and dispute timelines feed the risk calculation"><use href="../assets/images/visuals/projects.svg?v=editorial-polish#reporting-clocks"></use></svg></div>
+            <p class="eyebrow project-discipline">Risk Analytics</p>
+            <h3><a href="card-network-risk-analytics.html"><span class="link-title">Card Network Risk Analytics &amp; AI Agent</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-status">In Progress</p>
+            <p class="project-summary">Payment risk analytics, SQL validation, and a proposed agentic workflow for investigating objections.</p>
+          </article>
+        </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover cover-chart"><svg class="cover-art" viewBox="0 0 1296 765" width="1296" height="765" style="max-width: 100%;" role="img" aria-label="Homepage AI mentions across five annual snapshots for Duolingo, Coursera, and Chegg."><use href="../assets/images/visuals/projects.svg?v=editorial-polish#homepage-ai-mentions"></use></svg></div>
+            <p class="eyebrow project-discipline">Corporate Governance</p>
+            <h3><a href="duolingo-ai-exposure.html"><span class="link-title">Duolingo AI Exposure &amp; Corporate Governance</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-summary">A historical comparison of AI claims across three education companies, with cross-validated counts and proposed governance controls.</p>
+          </article>
+        </li>
+        <li class="project-card">
+          <article>
+            <div class="project-cover cover-finance"><svg class="cover-art" viewBox="0 0 1100 440" width="1100" height="440" style="max-width: 100%;" role="img" aria-label="Long-only portfolio curve showing Apple, Microsoft, and the minimum-variance allocation."><use href="../assets/images/visuals/finance-cover.svg#frontier-cover"></use></svg></div>
+            <p class="eyebrow project-discipline">Financial Modeling</p>
+            <h3><a href="apple-microsoft-portfolio-optimization.html"><span class="link-title">Apple &amp; Microsoft Portfolio Optimization</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+            <p class="project-summary">Excel portfolio modeling and Python validation of historical diversification and risk-return trade-offs for Apple and Microsoft.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
     <section class="writing-section" aria-labelledby="writing-heading">
       <header class="section-header">
         <h2 id="writing-heading">Writing &amp; Reflections</h2>
       </header>
-      <ul class="project-grid" role="list">
+      <ul class="writing-list" role="list">
         <li class="project-card">
           <article>
+            <div class="writing-copy">
+              <p class="project-status">Technical Learning Reflection</p>
+              <h3><a href="machine-learning-for-finance.html"><span class="link-title">Machine Learning for Finance</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+              <p class="project-summary">From financial theory to computational modeling</p>
+            </div>
             <div class="reflection-cover" aria-hidden="true">
               <span>Prediction</span>
               <span>Valuation</span>
               <span>Optimization</span>
             </div>
-            <p class="project-status">Technical Learning Reflection</p>
-            <h3><a href="machine-learning-for-finance.html">Machine Learning for Finance</a></h3>
-            <p class="project-summary">From financial theory to computational modeling</p>
           </article>
         </li>
         <li class="project-card">
           <article>
+            <div class="writing-copy">
+              <p class="project-status">Professional Reflection · <time datetime="2026-12">December 2026</time></p>
+              <h3><a href="ai-assisted-analytics-reflection.html"><span class="link-title">What I Learned About Working with AI in Data Analytics</span><svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></h3>
+              <p class="project-summary">From generating answers to validating results</p>
+            </div>
             <div class="ai-workflow-cover" aria-hidden="true">
               <span>Define</span>
               <span>Generate</span>
@@ -100,9 +124,6 @@
               <span>Refine</span>
               <span>Approve</span>
             </div>
-            <p class="project-status">Professional Reflection · <time datetime="2026-12">December 2026</time></p>
-            <h3><a href="ai-assisted-analytics-reflection.html">What I Learned About Working with AI in Data Analytics</a></h3>
-            <p class="project-summary">From generating answers to validating results</p>
           </article>
         </li>
       </ul>
@@ -113,8 +134,8 @@
       <h2 id="contact-heading">Contact</h2>
       <ul class="contact-links" role="list">
         <li><a href="mailto:siyuw4@illinois.edu">siyuw4@illinois.edu</a></li>
-        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366">LinkedIn</a></li>
-        <li><a href="https://github.com/IantheW">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366"><span class="link-title">LinkedIn</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
+        <li><a href="https://github.com/IantheW"><span class="link-title">GitHub</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
       </ul>
     </div>
   </footer>

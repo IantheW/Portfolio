@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apple &amp; Microsoft Portfolio Optimization | Siyu Wang</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="stylesheet" href="../assets/css/apple-microsoft-case-study.css">
-  <script src="../assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/palettes.css?v=blue-hour">
+  <link rel="stylesheet" href="../assets/css/main.css?v=blue-hour">
+  <link rel="stylesheet" href="../assets/css/apple-microsoft-case-study.css?v=palette-integration">
+  <script src="../assets/js/main.js?v=interactions-1" defer></script>
 </head>
-<body>
+<body class="page-case">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-name" href="../">Siyu Wang</a>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="../work/" class="nav-section">Work</a></li>
+          <li><a href="../work/" class="nav-section">Portfolio</a></li>
           <li><a href="../about/">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact"><span class="link-title">Contact</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
         </ul>
       </nav>
     </div>
@@ -26,7 +27,7 @@
   <main class="container" id="main-content" tabindex="-1">
     <article class="project-detail portfolio-case-study">
       <header class="page-heading detail-heading">
-        <a class="text-link back-link" href="./"><span aria-hidden="true">←</span> All Work</a>
+        <a class="text-link back-link" href="./"><svg class="icon icon-arrow-left" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-left"></use></svg> <span class="link-title">Back to portfolio</span></a>
         <p class="case-study-meta">Individual Project · ECON 469 · Fall 2025</p>
         <h1>Apple &amp; Microsoft Portfolio Optimization</h1>
         <p class="portfolio-lead">Exploring diversification and risk-return trade-offs through quantitative portfolio modeling.</p>
@@ -55,7 +56,7 @@
         <p>My Excel grid identified 39% Apple and 61% Microsoft as the lowest-volatility allocation, at 5.8745% monthly volatility. The December 2026 Python review reproduced the same grid weights. With full-precision inputs and consistent sample covariance, the continuous minimum was 38.57% Apple and 61.43% Microsoft, with a 1.5646% mean monthly return and 5.8905% volatility.</p>
         <figure class="case-study-figure portfolio-figure">
           <a class="evidence-image-link" data-image-viewer href="../assets/images/apple-microsoft/opportunity-set.webp" aria-label="Enlarge the portfolio opportunity set">
-            <img src="../assets/images/apple-microsoft/opportunity-set.webp" width="1078" height="858" alt="Risk-return curve for 101 long-only allocations. The efficient branch runs from minimum variance toward Microsoft. The dashed branch toward Apple is dominated.">
+            <svg class="visual-chart" viewBox="0 0 1078 858" width="1078" height="858" style="max-width: 100%;" role="img" aria-label="Risk-return curve for 101 long-only allocations. The efficient branch runs from minimum variance toward Microsoft. The dashed branch toward Apple is dominated."><use href="../assets/images/visuals/finance.svg#opportunity-set"></use></svg>
           </a>
           <ul class="portfolio-legend" aria-label="Chart legend">
             <li><span class="portfolio-rule"></span>Efficient frontier</li>
@@ -92,7 +93,7 @@
         <p>Beta measures how sensitive a stock’s returns were to the benchmark. Apple’s beta was 1.0809 and Microsoft’s was 1.0207. Using those exposures and the 0.35% monthly risk-free assumption, CAPM implied monthly returns of 1.3157% and 1.2619%, respectively. Both sample means were above the model-implied line. Those historical gaps depend on the sample and assumptions.</p>
         <figure class="case-study-figure portfolio-figure">
           <a class="evidence-image-link" data-image-viewer href="../assets/images/apple-microsoft/security-market-line.webp" aria-label="Enlarge the security market line">
-            <img src="../assets/images/apple-microsoft/security-market-line.webp" width="1078" height="858" alt="Apple and Microsoft’s observed monthly mean returns plot above the CAPM line. The S&amp;P 500 lies on the line at beta one.">
+            <svg class="visual-chart" viewBox="0 0 1078 858" width="1078" height="858" style="max-width: 100%;" role="img" aria-label="Apple and Microsoft’s observed monthly mean returns plot above the CAPM line. The S&amp;P 500 lies on the line at beta one."><use href="../assets/images/visuals/finance.svg#security-market-line"></use></svg>
           </a>
           <ul class="portfolio-legend" aria-label="Chart legend">
             <li><span class="portfolio-rule"></span>CAPM-implied return</li>
@@ -147,8 +148,8 @@
       <h2 id="contact-heading">Contact</h2>
       <ul class="contact-links" role="list">
         <li><a href="mailto:siyuw4@illinois.edu">siyuw4@illinois.edu</a></li>
-        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366">LinkedIn</a></li>
-        <li><a href="https://github.com/IantheW">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366"><span class="link-title">LinkedIn</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
+        <li><a href="https://github.com/IantheW"><span class="link-title">GitHub</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
       </ul>
     </div>
   </footer>

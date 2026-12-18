@@ -110,3 +110,11 @@
     content: "←" / "";
   }
 }
+
+.ai-workflow-cover { background: var(--visual-wash); }
+:is(.ai-workflow li, .ai-workflow-cover span):nth-child(2) { background: var(--stage-wash); }
+:is(.ai-workflow li, .ai-workflow-cover span):nth-child(3),
+:is(.ai-workflow li, .ai-workflow-cover span):last-child {
+  border-color: var(--series-accent);
+  background: var(--accent-wash);
+}

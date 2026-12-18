@@ -1,35 +1,14 @@
 .portfolio-case-study {
-  --apple: #2456a6;
-  --microsoft: #6b3f89;
-  --dominated: #637187;
-  max-width: 52rem;
-  margin-inline: auto;
-}
-
-.portfolio-case-study .detail-heading h1 {
-  max-width: 19ch;
-}
-
-.portfolio-lead {
-  margin-top: 0.8rem;
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  --apple: var(--series-main);
+  --microsoft: var(--series-accent);
+  --dominated: var(--series-secondary);
+  --allocation-apple: color-mix(in srgb, var(--apple) 63%, var(--ink));
+  --allocation-microsoft: color-mix(in srgb, var(--microsoft) 70%, var(--ink));
 }
 
 .portfolio-review-date {
   margin-top: 0.65rem;
   font-size: 0.9rem;
-}
-
-.portfolio-case-study .detail-section {
-  padding-block: clamp(1.5rem, 4vw, 2.4rem);
-}
-
-.portfolio-case-study .detail-section p {
-  max-width: 70ch;
-}
-
-.portfolio-figure {
-  max-width: 43rem;
 }
 
 .portfolio-legend {
@@ -62,16 +41,14 @@
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 0.125rem;
-  background: var(--apple);
+  background: var(--allocation-apple);
 }
 
-.portfolio-msft,
-.portfolio-dot {
-  background: var(--microsoft);
-}
+.portfolio-msft { background: var(--allocation-microsoft); }
 
 .portfolio-dot {
   border-radius: 50%;
+  background: var(--microsoft);
 }
 
 .portfolio-allocations {
@@ -96,7 +73,7 @@
   margin: 0;
   overflow: hidden;
   border-radius: 0.3rem;
-  color: white;
+  color: var(--chart-paper);
   font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -105,11 +82,12 @@
 .portfolio-allocations dd > span {
   padding-block: 0.4rem;
   text-align: center;
-  background: var(--apple);
+  background: var(--allocation-apple);
 }
 
 .portfolio-allocations dd > span + span {
-  background: var(--microsoft);
+  background: var(--allocation-microsoft);
+  border-inline-start: 2px solid var(--chart-paper);
 }
 
 .portfolio-visually-hidden {
@@ -162,3 +140,5 @@
 .portfolio-case-study .portfolio-disclaimer {
   font-size: 0.875rem;
 }
+
+.portfolio-allocations > div:last-child dt { color: var(--series-accent); }

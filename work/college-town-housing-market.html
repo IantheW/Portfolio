@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College-Town Housing Market Analysis | Siyu Wang</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <script src="../assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/palettes.css?v=blue-hour">
+  <link rel="stylesheet" href="../assets/css/main.css?v=blue-hour">
+  <script src="../assets/js/main.js?v=interactions-1" defer></script>
 </head>
-<body>
+<body class="page-case">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-name" href="../">Siyu Wang</a>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="../work/" class="nav-section">Work</a></li>
+          <li><a href="../work/" class="nav-section">Portfolio</a></li>
           <li><a href="../about/">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact"><span class="link-title">Contact</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
         </ul>
       </nav>
     </div>
@@ -25,7 +26,7 @@
   <main class="container" id="main-content" tabindex="-1">
     <article class="project-detail housing-case-study">
       <header class="page-heading detail-heading">
-        <a class="text-link back-link" href="./"><span aria-hidden="true">←</span> All Work</a>
+        <a class="text-link back-link" href="./"><svg class="icon icon-arrow-left" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-left"></use></svg> <span class="link-title">Back to portfolio</span></a>
         <p class="case-study-meta">Individual Project · ACCY 593 · Fall 2026</p>
         <h1>College-Town Housing Market Analysis</h1>
         <p class="intro">An interactive data analytics website exploring residential housing markets across U.S. college towns, with a focus on housing prices, market trends, affordability, and data quality.</p>
@@ -51,7 +52,7 @@
           <div><dt>University markets</dt><dd>11</dd></div>
           <div><dt>Analytical questions</dt><dd>10</dd></div>
         </dl>
-        <figure class="case-study-figure">
+        <figure class="case-study-figure source-figure">
           <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/market-overview.webp" aria-label="View image: Market Explorer overview">
             <img src="../assets/images/housing-market/market-overview.webp" width="1328" height="1342" alt="Original project homepage with three dataset metrics above the U.S. map and its city markers.">
             <span>View image</span>
@@ -77,7 +78,7 @@
         <h2 id="interactive-experience">Interactive experience</h2>
         <p>The Leaflet map lets users select a city. Filters combine city, closing year, exact bedroom count, price, campus distance, and selected home features. The Explorer updates sale counts and median price, time to contract, and distance, along with a sortable city summary.</p>
         <p>The two-city comparison applies the shared filters independently of the map’s single-city selection. Users can copy a link to the current Explorer state. Separate question controls cover bedroom count, budget, city and year, and campus distance. The interface adapts to narrow screens, with collapsible filters and keyboard-accessible navigation.</p>
-        <figure class="case-study-figure">
+        <figure class="case-study-figure source-figure">
           <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/explorer-comparison.webp" aria-label="View image: Explorer filters and city comparison">
             <img src="../assets/images/housing-market/explorer-comparison.webp" width="1328" height="673" alt="Explorer filters beside the Champaign and Urbana comparison, with median sale prices of $240,000 and $229,900, respectively." loading="lazy">
             <span>View image</span>
@@ -95,7 +96,7 @@
         <div class="case-study-finding">
           <h3>Extreme prices changed the mean and city rankings</h3>
           <p>Excluding 71 records reduced the overall mean sale price from $509,380.43 to $500,972.19, a decrease of approximately <strong>1.65%</strong>. The median held at $410,000. Athens, Georgia moved from 9th to 11th in the city mean-price ranking.</p>
-          <figure class="case-study-figure">
+          <figure class="case-study-figure source-figure">
             <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/price-rankings.webp" aria-label="View image: Q3 mean-price ranking chart">
               <img src="../assets/images/housing-market/price-rankings.webp" width="1148" height="1253" alt="Q3 slope chart comparing city mean-price ranks before and after filtering. Athens drops from 9th to 11th while Madison and State College each rise by one rank." loading="lazy">
               <span>View image</span>
@@ -110,7 +111,7 @@
         <div class="case-study-finding">
           <h3>A budget and bedroom search put campus distance in context</h3>
           <p>In the Illinois Urbana-Champaign university market, <strong>1,913 price-qualified sales</strong> met the default criteria of a maximum price of $300,000 and at least three bedrooms. Their median recorded straight-line distance to campus was <strong>2.7 miles</strong>.</p>
-          <figure class="case-study-figure">
+          <figure class="case-study-figure source-figure">
             <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/campus-distance.webp" aria-label="View image: Q10 campus distance histogram">
               <img src="../assets/images/housing-market/campus-distance.webp" width="1148" height="1148" alt="Q10 distance histogram for Illinois Urbana-Champaign sales priced up to $300,000 with at least three bedrooms. The median marker is at 2.7 miles." loading="lazy">
               <span>View image</span>
@@ -145,8 +146,8 @@
       <h2 id="contact-heading">Contact</h2>
       <ul class="contact-links" role="list">
         <li><a href="mailto:siyuw4@illinois.edu">siyuw4@illinois.edu</a></li>
-        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366">LinkedIn</a></li>
-        <li><a href="https://github.com/IantheW">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/siyu-wang-034929366"><span class="link-title">LinkedIn</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
+        <li><a href="https://github.com/IantheW"><span class="link-title">GitHub</span> <svg class="icon icon-arrow-up-right" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-up-right"></use></svg></a></li>
       </ul>
     </div>
   </footer>

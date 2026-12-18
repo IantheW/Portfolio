@@ -1,0 +1,8 @@
+/* Blue Hour in reading, secondary, main, contrast, and ink order. */
+:root {
+  --paper: #E7E3E9;
+  --secondary: #B7BDCD;
+  --main: #7A8AAC;
+  --contrast: #8E4D60;
+  --ink: #292431;
+}
