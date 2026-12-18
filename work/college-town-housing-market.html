@@ -30,62 +30,22 @@
         <a class="text-link back-link" href="./"><svg class="icon icon-arrow-left" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-left"></use></svg> <span class="link-title">Back to portfolio</span></a>
         <p class="case-study-meta">Individual Project · ACCY 593 · Fall 2026</p>
         <h1>College-Town Housing Market Analysis</h1>
-        <p class="intro">An interactive data analytics website exploring residential housing markets across U.S. college towns, with a focus on housing prices, market trends, affordability, and data quality.</p>
+        <p class="intro">I built an interactive Explorer to compare home prices, market trends, and affordability across 18 U.S. college towns and cities.</p>
         <div class="case-study-links">
           <a class="case-study-action" href="https://ianthew.github.io/campustown-home-sales-site/">Live project</a>
           <a class="case-study-action" href="https://github.com/IantheW/campustown-home-sales-site">GitHub repository</a>
         </div>
       </header>
 
+      <section class="detail-section" aria-labelledby="overview">
+        <h2 id="overview">My contribution</h2>
+        <p>I turned ten coursework questions into analyses, set and validated the filtering rules, and tested the interface. I reviewed implementations generated with GitHub Copilot and OpenAI Codex and directed four design rounds.</p>
+      </section>
+
       <section class="detail-section" aria-labelledby="tools-and-methods">
         <h2 id="tools-and-methods">Tools &amp; Methods</h2>
-        <p><strong>Website technologies.</strong> HTML, CSS, JavaScript, and Leaflet.</p>
-        <p><strong>Independent validation.</strong> Python calculations from the CSV and SQL queries in SQLite.</p>
-        <p><strong>Analytical methods.</strong> Data cleaning through price and field eligibility rules, descriptive analytics, sensitivity analysis of the price filter, data visualization, and cross-source validation between the CSV and SQLite versions of the same dataset.</p>
-      </section>
-
-      <section class="detail-section" aria-labelledby="at-a-glance">
-        <h2 id="at-a-glance">Project at a glance</h2>
-        <dl class="case-study-stats">
-          <div><dt>Original records</dt><dd>35,442</dd></div>
-          <div><dt>Price-qualified sales</dt><dd>35,371</dd></div>
-          <div><dt>Cities and towns</dt><dd>18</dd></div>
-          <div><dt>University markets</dt><dd>11</dd></div>
-          <div><dt>Analytical questions</dt><dd>10</dd></div>
-        </dl>
-        <figure class="case-study-figure source-figure">
-          <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/market-overview.webp" aria-label="View image: Market Explorer overview">
-            <img src="../assets/images/housing-market/market-overview.webp" width="1328" height="1342" alt="Original project homepage with three dataset metrics above the U.S. map and its city markers.">
-            <span>Enlarge image</span>
-          </a>
-          <figcaption>The original project opens with fixed dataset figures and the Market Explorer map in its default All Cities state.</figcaption>
-        </figure>
-      </section>
-
-      <section class="detail-section" aria-labelledby="overview">
-        <h2 id="overview">Overview and my role</h2>
-        <p>I developed this individual academic project to address ten analytical questions about home sales near U.S. university campuses. I translated the project requirements into analytical logic, established and validated data-filtering rules, reviewed implementations generated with GitHub Copilot and OpenAI Codex, tested the interface, and directed four rounds of design improvements.</p>
-      </section>
-
-      <section class="detail-section" aria-labelledby="methodology">
-        <h2 id="methodology">Data and methodology</h2>
-        <p>The Explorer and most price-based questions use an inclusive range of $10,000 to $5,000,000. That rule excludes 71 records. A price-qualified sale can still lack dates or other fields needed for a particular calculation.</p>
-        <p>I used city medians to compare typical sale prices and means to show how extreme values affect averages and rankings. The mean-to-median question uses all sale prices. The ranking analysis compares the full and filtered populations. The monthly sales question counts valid closing dates regardless of price.</p>
-        <p>Year-over-year comparisons group sales by university market and closing year. Time to contract is the number of days from listing to contract and requires both dates. Interactive filters create subsets by criteria such as budget, bedrooms, and campus distance.</p>
-        <p><cite>College-town home sales dataset</cite>, version 1.0 (2026), University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Collected March 2026. <a href="https://github.com/IantheW/campustown-home-sales-site/blob/a3878e4e4bce14867a2d2f09ef3589a453876d42/docs/data_description_sheet.md">Read the dataset documentation</a>.</p>
-      </section>
-
-      <section class="detail-section" aria-labelledby="interactive-experience">
-        <h2 id="interactive-experience">Interactive experience</h2>
-        <p>The Leaflet map lets users select a city. Filters combine city, closing year, exact bedroom count, price, campus distance, and selected home features. The Explorer updates sale counts and median price, time to contract, and distance, along with a sortable city summary.</p>
-        <p>The two-city comparison applies the shared filters independently of the map’s single-city selection. Users can copy a link to the current Explorer state. Separate question controls cover bedroom count, budget, city and year, and campus distance. The interface adapts to narrow screens, with collapsible filters and keyboard-accessible navigation.</p>
-        <figure class="case-study-figure source-figure">
-          <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/explorer-comparison.webp" aria-label="View image: Explorer filters and city comparison">
-            <img src="../assets/images/housing-market/explorer-comparison.webp" width="1328" height="673" alt="Explorer filters beside the Champaign and Urbana comparison, with median sale prices of $240,000 and $229,900, respectively." loading="lazy">
-            <span>Enlarge image</span>
-          </a>
-          <figcaption>The default comparison shows 2,285 price-qualified sales in Champaign and 1,131 in Urbana. Both cities use the same Explorer filters.</figcaption>
-        </figure>
+        <p><strong>Explorer.</strong> HTML, CSS, JavaScript, and Leaflet.</p>
+        <p><strong>Analysis and validation.</strong> Python on the CSV and SQL in SQLite. I used descriptive statistics, price and field eligibility rules, price-filter sensitivity checks, and visualizations.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="key-findings">
@@ -98,7 +58,7 @@
           <h3>Extreme prices changed the mean and city rankings</h3>
           <p>Excluding 71 records reduced the overall mean sale price from $509,380.43 to $500,972.19, a decrease of approximately <strong>1.65%</strong>. The median held at $410,000. Athens, Georgia moved from 9th to 11th in the city mean-price ranking.</p>
           <figure class="case-study-figure source-figure">
-            <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/price-rankings.webp" aria-label="View image: Q3 mean-price ranking chart">
+            <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/price-rankings.webp" aria-label="Enlarge image: Q3 mean-price ranking chart">
               <img src="../assets/images/housing-market/price-rankings.webp" width="1148" height="1253" alt="Q3 slope chart comparing city mean-price ranks before and after filtering. Athens drops from 9th to 11th while Madison and State College each rise by one rank." loading="lazy">
               <span>Enlarge image</span>
             </a>
@@ -110,10 +70,10 @@
           <p>From 2024 to 2025, the median of price-qualified sales in the Illinois Urbana-Champaign university market rose <strong>7.55%</strong>, from $245,000 to $263,500. UNC–Chapel Hill declined 4.63%, and UC Davis declined 1.67%.</p>
         </div>
         <div class="case-study-finding">
-          <h3>A budget and bedroom search put campus distance in context</h3>
+          <h3>A budget search put campus distance in context</h3>
           <p>In the Illinois Urbana-Champaign university market, <strong>1,913 price-qualified sales</strong> met the default criteria of a maximum price of $300,000 and at least three bedrooms. Their median recorded straight-line distance to campus was <strong>2.7 miles</strong>.</p>
           <figure class="case-study-figure source-figure">
-            <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/campus-distance.webp" aria-label="View image: Q10 campus distance histogram">
+            <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/campus-distance.webp" aria-label="Enlarge image: Q10 campus distance histogram">
               <img src="../assets/images/housing-market/campus-distance.webp" width="1148" height="1148" alt="Q10 distance histogram for Illinois Urbana-Champaign sales priced up to $300,000 with at least three bedrooms. The median marker is at 2.7 miles." loading="lazy">
               <span>Enlarge image</span>
             </a>
@@ -122,11 +82,56 @@
         </div>
       </section>
 
+      <section class="detail-section" aria-labelledby="at-a-glance">
+        <h2 id="at-a-glance">Project at a glance</h2>
+        <dl class="case-study-stats">
+          <div><dt>Original records</dt><dd>35,442</dd></div>
+          <div><dt>Price-qualified sales</dt><dd>35,371</dd></div>
+          <div><dt>Cities and towns</dt><dd>18</dd></div>
+          <div><dt>University markets</dt><dd>11</dd></div>
+          <div><dt>Analytical questions</dt><dd>10</dd></div>
+        </dl>
+        <figure class="case-study-figure source-figure">
+          <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/market-overview.webp" aria-label="Enlarge image: Market Explorer overview">
+            <img src="../assets/images/housing-market/market-overview.webp" width="1328" height="1342" alt="Original project homepage with three dataset metrics above the U.S. map and its city markers.">
+            <span>Enlarge image</span>
+          </a>
+          <figcaption>The original project opens with fixed dataset figures and the Market Explorer map in its default All Cities state.</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" aria-labelledby="interactive-experience">
+        <h2 id="interactive-experience">Interactive experience</h2>
+        <p>The Leaflet map lets users select a city. Filters combine city, closing year, exact bedroom count, price, campus distance, and selected home features. The Explorer updates sale counts and median price, time to contract, and distance, along with a sortable city summary.</p>
+        <p>The two-city comparison applies the shared filters independently of the map’s single-city selection. Users can copy a link to the current Explorer state. Separate question controls cover bedroom count, budget, city and year, and campus distance. The interface adapts to narrow screens, with collapsible filters and keyboard-accessible navigation.</p>
+        <figure class="case-study-figure source-figure wide-figure">
+          <a class="evidence-image-link" data-image-viewer href="../assets/images/housing-market/explorer-comparison.webp" aria-label="Enlarge image: Explorer filters and city comparison">
+            <img src="../assets/images/housing-market/explorer-comparison.webp" width="1328" height="673" alt="Explorer filters beside the Champaign and Urbana comparison, with median sale prices of $240,000 and $229,900, respectively." loading="lazy">
+            <span>Enlarge image</span>
+          </a>
+          <figcaption>The default comparison shows 2,285 price-qualified sales in Champaign and 1,131 in Urbana. Both cities use the same Explorer filters.</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" aria-labelledby="methodology">
+        <h2 id="methodology">Data and methodology</h2>
+        <details class="reading-details">
+          <summary>Read the calculation rules and dataset source</summary>
+          <p>The Explorer and most price questions use an inclusive <strong>$10,000–$5,000,000</strong> filter, which excludes 71 records. Some qualifying sales still lack fields needed for specific calculations.</p>
+          <p>City medians describe typical prices. The mean-to-median comparison uses all prices, and the ranking analysis compares the full and filtered datasets. Monthly sales count all valid closing dates, regardless of price.</p>
+          <p>Year-over-year comparisons group sales by university market and closing year. Time to contract requires both listing and contract dates. Explorer filters create subsets by criteria such as budget, bedrooms, and campus distance.</p>
+          <p><cite>College-town home sales dataset</cite>, version 1.0 (2026), University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Collected March 2026. <a href="https://github.com/IantheW/campustown-home-sales-site/blob/a3878e4e4bce14867a2d2f09ef3589a453876d42/docs/data_description_sheet.md">Read the dataset documentation</a>.</p>
+        </details>
+      </section>
+
       <section class="detail-section" aria-labelledby="validation">
         <h2 id="validation">Development and validation</h2>
-        <p>I asked the coding agent to verify the mean-to-median comparison independently using the CSV and SQLite and report the results for all 18 cities. The independent comparison exposed a discrepancy in how the first SQL query handled the middle value for groups with an odd number of sales. The agent corrected the query as part of that verification, reran both calculations, and reported the agreement across all 18 cities for my review.</p>
-        <p>Automated browser checks passed for Q9, but my visual review found that the monthly chart wrapped into two rows and compressed the last six bars. I requested a layout fix and checked the chart again. The original project also tested responsive layouts, filter boundaries, empty results, ties, and keyboard interactions.</p>
-        <p>Four documented design rounds improved layout and navigation, typography and visual styling, chart and mobile readability, and the hierarchy of answers and methodology. <a href="https://github.com/IantheW/campustown-home-sales-site/blob/a3878e4e4bce14867a2d2f09ef3589a453876d42/AGENT_LOG.md">Read the original development log</a>.</p>
+        <details class="reading-details">
+          <summary>Read the calculation and interface checks</summary>
+          <p>I asked the coding agent to verify the mean-to-median comparison independently in the CSV and SQLite. The check exposed how the first SQL query mishandled the middle value in groups with an odd number of sales. The agent corrected the query, reran both calculations, and reported agreement across <strong>all 18 cities</strong> for my review.</p>
+          <p>Automated Q9 checks passed, but I found that the monthly chart wrapped into two rows and compressed its last six bars. I requested a fix and checked it again. The project also tested responsive layouts, filter boundaries, empty results, ties, and keyboard interactions.</p>
+          <p>The four design rounds covered navigation and layout, typography and styling, chart and mobile readability, and the hierarchy of answers and methods. <a href="https://github.com/IantheW/campustown-home-sales-site/blob/a3878e4e4bce14867a2d2f09ef3589a453876d42/AGENT_LOG.md">Read the original development log</a>.</p>
+        </details>
       </section>
 
       <section class="detail-section" aria-labelledby="limitations">
@@ -138,7 +143,7 @@
           <li>Campus distances are straight-line measurements to designated landmarks.</li>
           <li>The results describe observed sales and cannot establish causal relationships.</li>
         </ul>
-        <p>I learned that a reliable interactive visualization starts with understanding which records support each answer. AI assistance sped up implementation. Checking the calculations independently and reviewing the charts myself helped me catch problems that would have changed what readers saw or understood.</p>
+        <p>AI sped up implementation. Independent calculations and my own chart review helped me catch errors and confirm which records supported each answer.</p>
       </section>
     </article>
   </main>

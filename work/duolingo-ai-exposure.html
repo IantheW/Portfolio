@@ -31,7 +31,7 @@
         <a class="text-link back-link" href="./"><svg class="icon icon-arrow-left" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-left"></use></svg> <span class="link-title">Back to portfolio</span></a>
         <p class="case-study-meta">Team Project · BDI 513 · Fall 2026</p>
         <h1>Duolingo AI Exposure &amp; Corporate Governance</h1>
-        <p class="duolingo-lead">I compared five years of archived website claims across Duolingo, Coursera, and Chegg, then contributed the verified homepage finding to our team’s AI Exposure Scorecard.</p>
+        <p class="duolingo-lead">I compared archived AI claims across Duolingo, Coursera, and Chegg. Duolingo’s homepage had two AI mentions in each sampled year, a finding I contributed to our team’s AI Exposure Scorecard.</p>
         <dl class="case-study-stats">
           <div><dt>Companies</dt><dd>3</dd></div>
           <div><dt>Sampled years</dt><dd>5</dd></div>
@@ -43,15 +43,17 @@
 
       <section class="detail-section" aria-labelledby="overview">
         <h2 id="overview">Business question and my role</h2>
-        <p>After Duolingo announced its AI-first strategy in 2025, our team examined what an outside reader could learn about its products, oversight, disclosures, and financial exposure. My research question, Q1, focused on how the company described AI in public and how its language compared with two education peers.</p>
-        <p>I independently completed the homepage and product-page analysis for all three companies with AI assistance. Each teammate independently completed their assigned question, Q6, Q12, or Q17. We collaborated on the scorecard, governance policy, and overall synthesis. In the final presentation, I presented slides 2 and 3, covering the scorecard and Q1, and points 3–5 on slide 8, covering incident escalation, cost and benefit reporting, and regulatory classification.</p>
+        <p>After Duolingo announced its AI-first strategy in 2025, our team examined its public product claims, oversight, disclosures, and financial exposure.</p>
+        <p><strong>My contribution (Q1).</strong> I independently analyzed archived homepages and product pages for all three companies with AI assistance, using the <strong>Wayback Machine, Wolfram Language, and Python</strong>.</p>
+        <p><strong>Team deliverables.</strong> Teammates independently completed Q6, Q12, and Q17. We jointly developed the scorecard, governance policy, and synthesis. I presented slides 2–3 on the scorecard and Q1, plus points 3–5 on slide 8 on incident escalation, cost and benefit reporting, and regulatory classification.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="homepages">
         <h2 id="homepages">Duolingo’s homepage repeated two AI claims</h2>
-        <p>Each sampled Duolingo homepage contained two AI mentions, one about personalized learning and one about the English Test. The test wording changed in 2023, and both passages stayed consistent across the 2023–2026 samples. Coursera and Chegg’s counts varied. Annual snapshots describe the language visible on those dates and leave changes between captures unobserved.</p>
-        <figure class="case-study-figure">
-          <a class="evidence-image-link" data-image-viewer href="../assets/images/duolingo-ai/homepage-ai-mentions.webp" aria-label="Enlarge the homepage AI mentions chart">
+        <p>Duolingo’s sampled homepages each mentioned AI <strong>twice</strong>, for personalized learning and the English Test. The test wording changed in 2023, then both passages stayed consistent through the 2026 sample. Coursera and Chegg’s counts varied.</p>
+        <p>One capture per year shows what was visible on that date. Changes between captures remain unknown.</p>
+        <figure class="case-study-figure wide-figure">
+          <a class="evidence-image-link" data-image-viewer href="../assets/images/duolingo-ai/homepage-ai-mentions.webp" aria-label="Enlarge chart: Homepage AI mentions">
             <svg class="visual-chart" viewBox="0 0 1296 765" width="1296" height="765" style="max-width: 100%;" role="img" aria-label="From 2022 to 2026, Duolingo had 2 mentions each year, Coursera had 3, 3, 4, 3, and 6, and Chegg had 0, 0, 2, 2, and 0."><use href="../assets/images/visuals/projects.svg?v=editorial-polish#homepage-ai-mentions"></use></svg>
             <span>Enlarge chart</span>
           </a>
@@ -71,9 +73,25 @@
         </details>
       </section>
 
+      <section class="detail-section" aria-labelledby="governance">
+        <h2 id="governance">Public evidence informed proposed governance controls</h2>
+        <p>Our team found a quantified AI-related cost in the reviewed disclosures. The FY2025 10-K discussed benefits qualitatively, with <strong>no quantified benefit in the 73 AI-related sentences</strong> we reviewed. The scorecard also tracked claims, oversight language, and the filing interval for the AI-first memo.</p>
+        <figure class="case-study-figure">
+          <dl class="duolingo-scorecard">
+            <div class="duolingo-q1"><dt>Q1 · Website claims <small>My analysis</small></dt><dd><strong>2 mentions</strong><span>In each sampled Duolingo homepage</span></dd></div>
+            <div><dt>Q6 · Oversight</dt><dd><strong>0 mentions</strong><span>In the specified 2026 proxy risk-oversight section</span></dd></div>
+            <div><dt>Q12 · Disclosure</dt><dd><strong>305 days</strong><span>From public memo to first qualifying SEC filing reviewed</span></dd></div>
+            <div><dt>Q17 · Financial exposure</dt><dd><strong>−1.9 points</strong><span>Q1 2025 gross margin versus Q1 2024, attributed mainly to higher generative AI costs by Duolingo</span></dd></div>
+          </dl>
+          <figcaption>Redrawn from the Group F4 AI Exposure Scorecard. Sources include archived homepages, the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026025728/duol-20260417.htm">2026 proxy</a>, the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm">FY2025 10-K</a>, and the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000156208825000100/duol-20250331.htm">Q1 2025 10-Q</a>. The disclosure interval is 304 days by EDGAR acceptance date.</figcaption>
+        </figure>
+        <p>For board consideration, we proposed an evidence register for public claims, named owners and board reporting, human review of consequential decisions, incident escalation, and quantified costs and benefits for each material AI system.</p>
+      </section>
+
       <section class="detail-section" aria-labelledby="products">
         <h2 id="products">Product pages revealed gaps in archive coverage</h2>
-        <p>The direct Duolingo Max page yielded no usable annual captures. I tracked its official explainer as a separate substitute with its own dates. The browser-checked 2023 explainer contained 12 AI mentions. The usable English Test applicant pages had zero standalone mentions, while two years remained unavailable after replay attempts. I used the homepage series for the scorecard and kept the product observations as separate evidence.</p>
+        <p>The direct Duolingo Max page had no usable annual captures. I tracked the official explainer separately and browser-verified <strong>12 mentions</strong> in 2023. The usable English Test applicant pages had zero standalone mentions. Two years remained unavailable after replay attempts.</p>
+        <p>I used the homepage series for the scorecard and retained product pages as separate evidence.</p>
         <figure class="case-study-figure">
           <table class="duolingo-matrix">
             <caption>Product-page evidence by sampled year</caption>
@@ -92,7 +110,7 @@
 
       <section class="detail-section" aria-labelledby="method">
         <h2 id="method">Tools &amp; methods</h2>
-        <p>I selected Wayback captures near October 1, recorded their actual timestamps and redirects, and documented the extracted page boundaries. Wolfram Language produced the primary counts. Python independently counted tokens and expanded phrases from the same saved text. I tracked browser source review separately, because two programs can agree on text from an incomplete replay.</p>
+        <p>I chose Wayback captures near October 1 and recorded the actual timestamps, redirects, and text boundaries. Wolfram Language produced the counts. Python independently counted tokens and expanded phrases from the same text. I checked browser replays separately because both programs could agree on an incomplete capture.</p>
         <figure class="case-study-figure">
           <div class="duolingo-workflow">
             <div><strong>Document the capture</strong><span>Wayback date, page identity, replay status, and text boundary</span></div>
@@ -108,24 +126,9 @@
         </details>
       </section>
 
-      <section class="detail-section" aria-labelledby="governance">
-        <h2 id="governance">Public evidence informed proposed governance controls</h2>
-        <p>Our team found that Duolingo quantified an AI-related cost in the reviewed disclosures. The FY2025 10-K discussed benefits qualitatively, and our review found no quantified benefit among its 73 AI-related sentences. The other scorecard measures captured public claims, oversight language, and the timing of the company’s filing about the AI-first memo.</p>
-        <figure class="case-study-figure">
-          <dl class="duolingo-scorecard">
-            <div class="duolingo-q1"><dt>Q1 · Website claims <small>My analysis</small></dt><dd><strong>2 mentions</strong><span>In each sampled Duolingo homepage</span></dd></div>
-            <div><dt>Q6 · Oversight</dt><dd><strong>0 mentions</strong><span>In the specified 2026 proxy risk-oversight section</span></dd></div>
-            <div><dt>Q12 · Disclosure</dt><dd><strong>305 days</strong><span>From public memo to first qualifying SEC filing reviewed</span></dd></div>
-            <div><dt>Q17 · Financial exposure</dt><dd><strong>−1.9 points</strong><span>Q1 2025 gross margin versus Q1 2024, attributed mainly to higher generative AI costs by Duolingo</span></dd></div>
-          </dl>
-          <figcaption>Redrawn from the Group F4 AI Exposure Scorecard. Sources include archived homepages, the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026025728/duol-20260417.htm">2026 proxy</a>, the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm">FY2025 10-K</a>, and the <a href="https://www.sec.gov/Archives/edgar/data/1562088/000156208825000100/duol-20250331.htm">Q1 2025 10-Q</a>. The disclosure interval is 304 days by EDGAR acceptance date.</figcaption>
-        </figure>
-        <p>The team’s draft policy proposed an evidence register for public AI claims, named owners and board reporting, human review for consequential decisions, incident escalation, and a quantified cost and benefit for each material AI system. These were recommendations for board consideration.</p>
-      </section>
-
       <section class="detail-section" aria-labelledby="limitations">
         <h2 id="limitations">Limitations and takeaway</h2>
-        <p>Website mentions measure public language. They do not establish how AI is implemented, whether it works, or whether one company uses it more extensively. The filing interval depends on the team’s definition of a qualifying disclosure. My main takeaway was to document the boundary of each metric before using it to recommend a governance control.</p>
+        <p>Website mentions describe public language. Implementation, effectiveness, and relative use are outside the scope of the measure. The filing interval depends on what the team counted as a qualifying disclosure. I learned to document each metric’s scope before using it to propose a control.</p>
       </section>
     </article>
   </main>
