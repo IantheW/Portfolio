@@ -1,28 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400">
-<defs><linearGradient id="bg" x2="1" y2=".8"><stop stop-color="#E7E3E9"/>
-<stop offset="1" stop-color="#B7BDCD"/>
-</linearGradient><linearGradient id="blue" x2="1" y2=".8"><stop stop-color="#7A8AAC"/>
-<stop offset="1" stop-color="#292431"/>
-</linearGradient><linearGradient id="rose" x2="1" y2=".8"><stop stop-color="#bc7383"/>
-<stop offset="1" stop-color="#6f334c"/>
-</linearGradient><linearGradient id="white" x2="1" y2=".8"><stop stop-color="#F8F6F8"/>
-<stop offset="1" stop-color="#B7BDCD"/>
-</linearGradient>
-<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.4" fill="#495778" stroke="none" stroke-width="1"/>
-</pattern></defs>
-<rect width="860" height="400" fill="url(#bg)"/>
-
-<circle cx="420" cy="208" r="176" fill="url(#dots)" stroke="none" stroke-width="1"/>
-<g transform="translate(147 145)"><path d="M32 0H188Q220 0 220 32V99Q220 131 188 131H89L37 174V131H32Q0 131 0 99V32Q0 0 32 0" fill="url(#blue)" stroke="none" stroke-width="1" />
-<path d="M37 46H174M37 70H149M37 94H107" fill="none" stroke="#F8F6F8" stroke-width="7" />
-</g><g transform="translate(321 72)"><path d="M32 0H188Q220 0 220 32V99Q220 131 188 131H89L37 174V131H32Q0 131 0 99V32Q0 0 32 0" fill="#F8F6F8" stroke="none" stroke-width="1" />
-<path d="M37 46H174M37 70H149M37 94H107" fill="none" stroke="#495778" stroke-width="7" />
-</g><g transform="translate(491 142)"><path d="M32 0H188Q220 0 220 32V99Q220 131 188 131H89L37 174V131H32Q0 131 0 99V32Q0 0 32 0" fill="#7A8AAC" stroke="none" stroke-width="1" />
-<path d="M37 46H174M37 70H149M37 94H107" fill="none" stroke="#F8F6F8" stroke-width="7" />
-</g><path d="M506 252L609 348" fill="none" stroke="#292431" stroke-width="25" />
-<circle cx="446" cy="194" r="106" fill="url(#white)" stroke="#292431" stroke-width="10"/>
-<circle cx="446" cy="194" r="89" fill="#F8F6F8" stroke="#7A8AAC" stroke-width="2"/>
-<g transform="translate(445 194) scale(66)"><path d="M0 -1 Q.05 -.06 1 0 Q.05 .06 0 1 Q-.05 .06 -1 0 Q-.05 -.06 0 -1" fill="url(#rose)" stroke="none" stroke-width="1" />
-</g><g transform="translate(493 147) scale(19)"><path d="M0 -1 Q.05 -.06 1 0 Q.05 .06 0 1 Q-.05 .06 -1 0 Q-.05 -.06 0 -1" fill="#495778" stroke="none" stroke-width="1" />
-</g><g transform="translate(394 232) scale(14)"><path d="M0 -1 Q.05 -.06 1 0 Q.05 .06 0 1 Q-.05 .06 -1 0 Q-.05 -.06 0 -1" fill="#7A8AAC" stroke="none" stroke-width="1" />
-</g></svg>
+  <defs>
+    <linearGradient id="paper" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#a26676"/>
+      <stop offset="0.5" stop-color="#8e4d60"/>
+      <stop offset="1" stop-color="#62394f"/>
+    </linearGradient>
+    <linearGradient id="left" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#faf3ee"/>
+      <stop offset="0.5" stop-color="#e7e3e9"/>
+      <stop offset="1" stop-color="#98899d"/>
+    </linearGradient>
+    <linearGradient id="right" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#8494b5"/>
+      <stop offset="1" stop-color="#dce0e9"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#e7e3e9"/>
+      <stop offset="1" stop-color="#b7bdcd"/>
+    </linearGradient>
+    <filter id="tooth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="860" height="400" fill="url(#paper)"/>
+  <g transform="translate(560 224) rotate(9)">
+    <path fill="#462d42" opacity=".46" d="M-155 -69Q-74 -87 0 -34Q99 -97 172 -75L167 74Q62 65 0 106Q-64 60 -155 75Z"/>
+    <path fill="url(#left)" d="M0 86Q-55 41 -166 54V-94Q-57 -111 0 -58Z"/>
+    <path fill="url(#right)" d="M0 86Q50 38 157 44V-105Q44 -112 0 -58Z"/>
+    <path fill="url(#leaf)" d="M0 86Q21 36 90 10V-145Q20 -118 0 -58Z"/>
+  </g>
+  <rect width="860" height="400" opacity=".115" filter="url(#tooth)"/>
+</svg>
