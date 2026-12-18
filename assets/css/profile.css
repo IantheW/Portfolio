@@ -52,10 +52,10 @@
 
 .profile-university {
   width: fit-content;
-  margin-top: 0.8rem;
+  margin-top: clamp(2.3rem, 3.3vw, 2.8rem);
   color: var(--editorial-label);
   font-size: clamp(0.86rem, 1.6vw, 1.08rem);
-  font-weight: 730;
+  font-weight: 650;
   line-height: 1.38;
 }
 

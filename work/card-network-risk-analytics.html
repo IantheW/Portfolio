@@ -6,13 +6,13 @@
   <title>Card Network Risk Analytics &amp; AI Agent | Siyu Wang</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/css/palettes.css?v=blue-hour">
-  <link rel="stylesheet" href="../assets/css/main.css?v=round-2">
+  <link rel="stylesheet" href="../assets/css/main.css?v=round-4-final">
   <link rel="stylesheet" href="../assets/css/evidence.css">
   <script src="../assets/js/main.js?v=interactions-1" defer></script>
 </head>
 <body class="page-case">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" id="top" tabindex="-1">
     <div class="container header-inner">
       <a class="site-name" href="../">Siyu Wang</a>
       <nav aria-label="Main navigation">
@@ -38,6 +38,8 @@
           <a class="case-study-action" href="#workflow">Proposed workflow</a>
         </nav>
       </header>
+
+      <img class="detail-cover cover-risk" src="../assets/images/covers/sumup-fo7lMWD9h98-unsplash.webp" alt="" width="1200" height="1800">
       <section class="detail-section" aria-labelledby="overview">
         <h2 id="overview">Project overview</h2>
         <p>In this professor-led practicum, I used synthetic card-network data to calculate merchant and acquirer risk ratios. Each ratio depends on eligible settlements, qualifying fraud and dispute events, and how records are attributed to an entity and reporting period.</p>
@@ -55,7 +57,7 @@
       </section>
 
       <section class="detail-section" aria-labelledby="analytics">
-        <h2 id="analytics">Individual risk analytics</h2>
+        <h2 id="analytics" tabindex="-1">Individual risk analytics</h2>
         <div class="case-study-finding">
           <h3>Payment records and reporting periods</h3>
           <p>I checked each input’s date and entity before combining counts. Fraud reports and disputes can arrive after settlement, and the historical acquirer may differ from the current one. Under the course rules, a transaction can generate both event types.</p>
@@ -87,7 +89,7 @@
       </section>
 
       <section class="detail-section" aria-labelledby="objection">
-        <h2 id="objection">Investigating a disputed ratio</h2>
+        <h2 id="objection" tabindex="-1">Investigating a disputed ratio</h2>
         <p>In a July exercise, I reproduced the issued ratio before comparing the requested exclusion with a calculation that applied all relevant course exclusions. <strong>Only the full correction took the ratio below the threshold.</strong></p>
         <figure class="case-study-figure">
           <ol class="risk-grid" role="list">
@@ -100,7 +102,7 @@
       </section>
 
       <section class="detail-section" aria-labelledby="workflow">
-        <h2 id="workflow">Proposed team workflow</h2>
+        <h2 id="workflow" tabindex="-1">Proposed team workflow</h2>
         <p>Our team mapped the manual investigation into evidence checks and analyst approvals. My five specifications cover decomposition, planning, verification, and ratio calculations.</p>
         <figure class="case-study-figure">
           <ol class="risk-workflow" role="list">
@@ -146,6 +148,7 @@
         <p>The data is synthetic and the monitoring rules are course-specific. The earlier source review checked saved notebook outputs, recomputed arithmetic, and reran test fixtures. Full raw-data reproduction and integrated agent execution remain open.</p>
         <p>I learned to check what each row represents before trusting a ratio. Reproducible calculations, clear rules, and independent review make the result auditable.</p>
       </section>
+      <p class="detail-end"><a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </article>
   </main>
   <footer class="site-footer" id="contact" aria-labelledby="contact-heading" tabindex="-1">
