@@ -30,8 +30,20 @@
         <a class="text-link back-link" href="./"><svg class="icon icon-arrow-left" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-left"></use></svg> <span class="link-title">Back to portfolio</span></a>
         <p class="case-study-meta">Academic Team Project · BADM 554 · Fall 2026</p>
         <h1>Orlando Transportation Data Warehouse &amp; Analytics</h1>
-        <p class="intro">I recovered five missing expressway traffic totals and delivered a complete monthly series for a team warehouse that brought together Orlando weather, road traffic, airport activity, and public transit.</p>
+        <p class="intro">I recovered five missing expressway traffic totals to complete a 48-month series for our team’s Orlando transportation warehouse.</p>
       </header>
+
+      <section class="detail-section" aria-labelledby="overview">
+        <h2 id="overview">Project purpose and my role</h2>
+        <p>Our team built a warehouse to examine how monthly weather patterns tracked expressway, airport, and transit activity in Orlando.</p>
+        <p><strong>My contribution.</strong> I prepared the Central Florida Expressway Authority (CFX) handoff, wrote and submitted the team’s Milestone 6 README, contributed BigQuery validation and query evidence, and presented the analytical validation.</p>
+        <p><strong>Team deliverables.</strong> We built the integrated warehouse, implemented it in BigQuery, and developed the final analytical SQL.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="tools-and-methods">
+        <h2 id="tools-and-methods">Tools &amp; Methods</h2>
+        <p>I used <strong>Python and SQL</strong> for ETL and delivered the expressway fact and month dimension in <strong>Parquet</strong>. The team used <strong>DuckDB</strong> to build and check the warehouse and <strong>BigQuery</strong> to query and validate it.</p>
+      </section>
 
       <section class="detail-section" aria-labelledby="at-a-glance">
         <h2 id="at-a-glance">Project at a glance</h2>
@@ -43,28 +55,16 @@
         </dl>
       </section>
 
-      <section class="detail-section" aria-labelledby="overview">
-        <h2 id="overview">Overview and my role</h2>
-        <p>Our team used a transportation planning scenario to ask whether monthly weather patterns tracked changes in activity across expressways, the airport, and transit.</p>
-        <p>I owned the Central Florida Expressway Authority (CFX) data preparation and handoff. I wrote and submitted the Milestone 6 README for the team, contributed BigQuery validation and query evidence to the milestone package, and presented the analytical validation section in our final presentation. The integrated warehouse, BigQuery implementation, and final analytical SQL were team deliverables.</p>
-      </section>
-
-      <section class="detail-section" aria-labelledby="tools-and-methods">
-        <h2 id="tools-and-methods">Tools &amp; Methods</h2>
-        <p><strong>Data engineering.</strong> Python and SQL for extract, transform, and load (ETL) work. Parquet for the expressway fact and month-dimension handoffs. DuckDB for the team warehouse and integrity checks, and BigQuery for team querying and validation.</p>
-        <p><strong>Validation and analytics.</strong> Monthly key uniqueness, completeness, source-to-warehouse reconciliation, and exploratory Pearson correlations adjusted for time patterns.</p>
-      </section>
-
       <section class="detail-section" aria-labelledby="recovery">
         <h2 id="recovery">Recovering missing expressway traffic totals</h2>
-        <p>The first CFX extract contained 44 records, including a January 2025 record with a blank traffic total. January, March, and June 2022 and June 2024 were absent entirely. I recovered the five totals from later CFX reports and used the completed series to prepare the two warehouse handoff tables.</p>
+        <p>The first extract had 44 records but only <strong>43 of 48 traffic totals</strong>. January 2025 was blank. January, March, and June 2022 and June 2024 had no rows. I recovered the five totals from later CFX reports and completed both handoff tables.</p>
         <figure class="case-study-figure orlando-figure">
           <div class="orlando-recovery">
             <dl class="orlando-completeness">
               <div><dt>Initial extract</dt><dd>43 of 48 <span>89.6%</span></dd></div>
               <div><dt>Completed handoff</dt><dd>48 of 48 <span>100%</span></dd></div>
             </dl>
-            <a class="evidence-image-link" data-image-viewer href="../assets/images/orlando-transportation/monthly-coverage.svg" aria-label="Enlarge the initial monthly coverage chart">
+            <a class="evidence-image-link" data-image-viewer href="../assets/images/orlando-transportation/monthly-coverage.svg" aria-label="Enlarge chart: Initial monthly coverage">
               <svg class="visual-chart" viewBox="0 0 520 194" width="520" height="194" style="max-width: 100%;" role="img" aria-label="Initial coverage by month and year. Rows were absent in January, March, and June 2022 and June 2024. January 2025 was present with a blank total. Every other month had a total."><use href="../assets/images/visuals/projects.svg?v=editorial-polish#expressway-coverage"></use></svg>
             <span>Enlarge chart</span>
             </a>
@@ -78,31 +78,40 @@
         </figure>
       </section>
 
+      <section class="detail-section" aria-labelledby="findings">
+        <h2 id="findings">Team analytical findings</h2>
+        <p>The team found a negative rainfall–transit correlation after adjusting for seasonality. It moved <strong>close to zero</strong> after we also accounted for differences between years. I presented this comparison in our final validation.</p>
+        <p>The exploratory Pearson analysis used <strong>45 months</strong>. We excluded three months when hurricane-related toll suspensions changed the conditions for measuring expressway traffic. Monthly correlations describe patterns in the observed data and cannot establish what caused ridership to change.</p>
+      </section>
+
       <section class="detail-section" aria-labelledby="architecture">
         <h2 id="architecture">ETL and warehouse architecture</h2>
-        <p>Each source followed its own preparation steps before the team joined them at one shared monthly grain. The diagram shows how my expressway tables entered the integrated warehouse.</p>
-        <figure class="orlando-figure">
-          <div class="orlando-pipeline">
-            <h3>Public inputs and monthly preparation</h3>
-            <ul class="orlando-inputs">
-              <li class="orlando-own-input"><strong>Expressway traffic</strong><span>I restored missing totals and prepared the monthly CFX series.</span></li>
-              <li><strong>Weather</strong><span>Aggregate observations by month.</span></li>
-              <li><strong>Airport activity</strong><span>Summarize passenger and flight measures by month.</span></li>
-              <li><strong>Public transit</strong><span>Summarize ridership and service measures by month.</span></li>
-            </ul>
-            <ol class="orlando-flow">
-              <li><strong>Parquet handoffs</strong><span>I delivered the expressway fact and month dimension.</span></li>
-              <li><strong>DuckDB integration</strong><span>The team matched and checked records using the shared date key.</span></li>
-              <li><strong>Final warehouse</strong><span>The team assembled a monthly fact table with dimensions and reference tables, then exported the warehouse tables for BigQuery.</span></li>
-            </ol>
-          </div>
-          <figcaption>Simplified workflow from public source data to the team's monthly analytical warehouse.</figcaption>
-        </figure>
+        <details class="reading-details">
+          <summary>View source preparation and warehouse handoffs</summary>
+          <p>Each source followed its own preparation steps before the team joined them at one shared monthly grain. The diagram shows how my expressway tables entered the integrated warehouse.</p>
+          <figure class="orlando-figure">
+            <div class="orlando-pipeline">
+              <h3>Public inputs and monthly preparation</h3>
+              <ul class="orlando-inputs">
+                <li class="orlando-own-input"><strong>Expressway traffic</strong><span>I restored missing totals and prepared the monthly CFX series.</span></li>
+                <li><strong>Weather</strong><span>Aggregate observations by month.</span></li>
+                <li><strong>Airport activity</strong><span>Summarize passenger and flight measures by month.</span></li>
+                <li><strong>Public transit</strong><span>Summarize ridership and service measures by month.</span></li>
+              </ul>
+              <ol class="orlando-flow">
+                <li><strong>Parquet handoffs</strong><span>I delivered the expressway fact and month dimension.</span></li>
+                <li><strong>DuckDB integration</strong><span>The team matched and checked records using the shared date key.</span></li>
+                <li><strong>Final warehouse</strong><span>The team assembled a monthly fact table with dimensions and reference tables, then exported the warehouse tables for BigQuery.</span></li>
+              </ol>
+            </div>
+            <figcaption>Simplified workflow from public source data to the team's monthly analytical warehouse.</figcaption>
+          </figure>
+        </details>
       </section>
 
       <section class="detail-section" aria-labelledby="quality">
         <h2 id="quality">Data quality and technical documentation</h2>
-        <p>I documented field definitions and units, reconciliation evidence, seasonal baseline rules, and how to flag months with toll suspensions. That gave the team a common reference for interpreting the expressway data and verifying the handoff.</p>
+        <p>I documented fields, units, reconciliation checks, seasonal baseline rules, and toll-suspension flags so the team could interpret and verify the handoff.</p>
         <dl class="orlando-checks">
           <div><dt>Monthly coverage</dt><dd>48 of 48 traffic totals available.</dd></div>
           <div><dt>Key uniqueness</dt><dd>One record per month in each CFX handoff table.</dd></div>
@@ -110,15 +119,10 @@
         </dl>
       </section>
 
-      <section class="detail-section" aria-labelledby="findings">
-        <h2 id="findings">Team analytical findings</h2>
-        <p>In the validation section I presented, the team first found a negative rainfall–transit correlation after accounting for seasonality. The relationship shifted close to zero after also accounting for differences between years. The exploratory analysis covered 45 months. Three months with hurricane-related toll suspensions were excluded because the toll policy temporarily changed the conditions under which expressway traffic was measured.</p>
-        <p>Checking the same relationship under both approaches helped the team reconsider the initial interpretation. Month-level correlations describe patterns in the observed data and cannot establish what caused ridership to change.</p>
-      </section>
-
       <section class="detail-section" aria-labelledby="ai-validation">
         <h2 id="ai-validation">AI-assisted validation and human review</h2>
-        <p>I used ChatGPT and Claude Code to compare designs for the CFX handoff, and Codex to review transformation options and suggest pipeline checks. When an AI-assisted review counted 13 intermediate columns, I questioned the result and checked the member handoffs. One earlier count excluded a CFX column because its values could not be used directly in the final seasonal baseline. The column still belonged in the submission count, so I corrected the documentation.</p>
+        <p>I used ChatGPT and Claude Code to compare handoff designs and Codex to review transformations and suggest checks.</p>
+        <p>When an AI-assisted review counted 13 intermediate columns, I checked the member handoffs and corrected the count to 14. One CFX column could not be used directly in the final seasonal baseline, but it still counted toward the submission.</p>
         <div class="orlando-correction">
           <p class="orlando-count"><span class="sr-only">From </span>13 <span aria-hidden="true">→</span><span class="sr-only"> to </span> 14</p>
           <p><strong>Submitted intermediate columns</strong><br>Counted from the team handoffs. The final warehouse schema has its own column count.</p>

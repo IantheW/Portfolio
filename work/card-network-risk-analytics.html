@@ -31,7 +31,7 @@
         <p class="case-study-meta">BADM 550 Business Practicum · Gies College of Business · Individual Analysis &amp; Team Workflow Design · Fall 2026</p>
         <h1>Card Network Risk Analytics &amp; AI Agent</h1>
         <p class="project-status">In Progress</p>
-        <p>Combining SQL-based payment risk analysis with evidence-driven agentic workflow design.</p>
+        <p>I used SQL to validate reported payment risk and investigate objections. Our team turned the manual checks into a proposed review workflow.</p>
         <nav class="case-study-links" aria-label="Case study sections">
           <a class="case-study-action" href="#analytics">Risk analytics</a>
           <a class="case-study-action" href="#objection">Objection investigation</a>
@@ -40,20 +40,25 @@
       </header>
       <section class="detail-section" aria-labelledby="overview">
         <h2 id="overview">Project overview</h2>
-        <p>In this professor-led academic practicum, I used synthetic card-network data to calculate merchant and acquirer risk ratios and investigate objections to reported figures. A ratio depends on which settlements belong in the denominator, which fraud and dispute events qualify for the numerator, and how each record is attributed to a merchant or acquirer for the reporting period.</p>
+        <p>In this professor-led practicum, I used synthetic card-network data to calculate merchant and acquirer risk ratios. Each ratio depends on eligible settlements, qualifying fraud and dispute events, and how records are attributed to an entity and reporting period.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="contribution">
         <h2 id="contribution">My contribution</h2>
-        <p>I completed the weekly assignments individually. I primarily wrote the SQL, notebooks, and calculations myself and used AI to review and check my work. The professor supplied the instructions, example data, starter queries, and course monitoring rules.</p>
-        <p>Team collaboration began at the workflow design stage. I personally authored the five Markdown skill specifications below and used AI more extensively to draft and refine them. The team designed the overall workflow together. Teammates led additional components such as intake, terminology mapping, controlled querying, evidence checks, decisions, and final validation.</p>
+        <p><strong>Individual analysis.</strong> I completed the weekly assignments, primarily writing the SQL, notebooks, and calculations myself. I used AI to review my work. The professor supplied instructions, example data, starter queries, and course monitoring rules.</p>
+        <p><strong>Team design.</strong> We designed the overall workflow together. I authored five Markdown skill specifications with more extensive AI drafting and review. Teammates led other components, including intake, terminology mapping, controlled querying, evidence checks, decisions, and final validation.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="methods">
+        <h2 id="methods">Tools and methods</h2>
+        <p><strong>DuckDB SQL, Python, Jupyter Notebooks, and Parquet.</strong> I used joins, CTEs, views, and aggregates to check reporting grain and cardinality, analyze fraud and disputes, and compare rule-based scenarios.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="analytics">
-        <h2 id="analytics">Part I · Individual risk analytics</h2>
+        <h2 id="analytics">Individual risk analytics</h2>
         <div class="case-study-finding">
           <h3>Payment records and reporting periods</h3>
-          <p>I checked which date and entity defined each input before combining counts. A fraud report or dispute can surface after the underlying transaction settles. The acquirer on a historical record can also differ from the merchant’s current acquirer. A single transaction can legitimately generate both a fraud report and a dispute under the exercise’s event-count definition.</p>
+          <p>I checked each input’s date and entity before combining counts. Fraud reports and disputes can arrive after settlement, and the historical acquirer may differ from the current one. Under the course rules, a transaction can generate both event types.</p>
           <figure class="case-study-figure">
             <ul class="risk-grid" role="list">
               <li><strong>Settlements</strong><span>Count eligible sales by settlement period.</span></li>
@@ -65,7 +70,7 @@
         </div>
         <div class="case-study-finding">
           <h3>Diagnosing SQL join inflation</h3>
-          <p>A direct merchant-level join paired every settlement with multiple fraud reports and disputes. The SQL ran successfully, but the joined rows no longer represented individual settlements. I checked the multiplication and used a separate aggregate for each input to preserve the denominator.</p>
+          <p>A direct merchant-level join multiplied settlement rows by pairing them with multiple fraud reports and disputes. I verified the inflation and <strong>aggregated each input before joining</strong> to preserve the denominator.</p>
           <figure class="case-study-figure">
             <ul class="risk-grid risk-grid--pair" role="list">
               <li><strong>Join raw records</strong><span>Match all three fact tables on merchant. Unrelated records pair up, multiplying rows before the count.</span></li>
@@ -76,14 +81,14 @@
         </div>
         <div class="case-study-finding">
           <h3>Exclusions and risk screening</h3>
-          <p>In one merchant exercise, removing ineligible fraud and dispute events reduced the numerator while the settlement denominator stayed fixed. The revised ratio fell below the exercise threshold. Applying the same eligibility checks across separately aggregated merchant and acquirer populations changed which entities were flagged for review.</p>
-          <p>Small settlement volumes can make a ratio sensitive to a single event. At acquirer level, I also checked the applicable minimum-event requirement. A screening flag is a prompt to investigate, and its interpretation depends on the reporting convention, historical attribution, and the volume behind the ratio.</p>
+          <p>Removing ineligible fraud and dispute events lowered one merchant’s ratio <strong>below the exercise threshold</strong> without changing the settlement denominator. Applying the same eligibility checks to separately aggregated merchant and acquirer populations changed which entities were flagged.</p>
+          <p>With few settlements, one event can materially change a ratio. I also checked the acquirer minimum-event requirement. A screening flag warrants investigation in light of reporting rules, historical attribution, and volume.</p>
         </div>
       </section>
 
       <section class="detail-section" aria-labelledby="objection">
-        <h2 id="objection">From analytics to objection investigation</h2>
-        <p>In a July practice exercise, I reproduced the reported ratio before testing a disputed exclusion. That established the calculation I needed to explain. I then compared the requested change with a recalculation that applied all relevant course exclusions.</p>
+        <h2 id="objection">Investigating a disputed ratio</h2>
+        <p>In a July exercise, I reproduced the issued ratio before comparing the requested exclusion with a calculation that applied all relevant course exclusions. <strong>Only the full correction took the ratio below the threshold.</strong></p>
         <figure class="case-study-figure">
           <ol class="risk-grid" role="list">
             <li><strong>Originally issued</strong><span>Rebuild the reported figure using its original calculation basis.</span></li>
@@ -95,8 +100,8 @@
       </section>
 
       <section class="detail-section" aria-labelledby="workflow">
-        <h2 id="workflow">Part II · Proposed agentic workflow</h2>
-        <p>Our team translated the manual investigation into a sequence of evidence checks and approvals. The diagram highlights where my five specifications fit alongside the rest of the team’s design.</p>
+        <h2 id="workflow">Proposed team workflow</h2>
+        <p>Our team mapped the manual investigation into evidence checks and analyst approvals. My five specifications cover decomposition, planning, verification, and ratio calculations.</p>
         <figure class="case-study-figure">
           <ol class="risk-workflow" role="list">
             <li><strong>Clarify the request</strong><span>Identify the entity, reporting period, and disputed figure.</span></li>
@@ -112,36 +117,34 @@
 
       <section class="detail-section" aria-labelledby="skills">
         <h2 id="skills">My five skill specifications</h2>
-        <p>I authored these written Markdown specifications with AI assistance. They define responsibilities and handoffs for a future implementation.</p>
-        <dl class="risk-skills">
-          <div><dt>Objection Decomposition</dt><dd>Separate the stated facts, requested change, and conclusion into testable issues.</dd></div>
-          <div><dt>Investigation Planning</dt><dd>Map each issue to the relevant data, reporting period, and calculation checks.</dd></div>
-          <div><dt>Plan Verification</dt><dd>Independently check for missing evidence, conflicting definitions, and unsupported assumptions.</dd></div>
-          <div><dt>Ratio Reproduction</dt><dd>Validate the issued ratio against its original calculation basis before proceeding.</dd></div>
-          <div><dt>Ratio Calculation</dt><dd>Carry forward the verified issued ratio and compute the requested and rule-based scenarios separately.</dd></div>
-        </dl>
+        <details class="reading-details">
+          <summary>Read the five specifications and their handoffs</summary>
+          <p>These AI-assisted Markdown specifications define responsibilities and handoffs for a future implementation.</p>
+          <dl class="risk-skills">
+            <div><dt>Objection Decomposition</dt><dd>Separate the stated facts, requested change, and conclusion into testable issues.</dd></div>
+            <div><dt>Investigation Planning</dt><dd>Map each issue to the relevant data, reporting period, and calculation checks.</dd></div>
+            <div><dt>Plan Verification</dt><dd>Independently check for missing evidence, conflicting definitions, and unsupported assumptions.</dd></div>
+            <div><dt>Ratio Reproduction</dt><dd>Validate the issued ratio against its original calculation basis before proceeding.</dd></div>
+            <div><dt>Ratio Calculation</dt><dd>Carry forward the verified issued ratio and compute the requested and rule-based scenarios separately.</dd></div>
+          </dl>
+        </details>
       </section>
 
       <section class="detail-section" aria-labelledby="reliability">
         <h2 id="reliability">Proposed safeguards</h2>
-        <p>The design pairs deterministic SQL and Python calculations with explicit human approval and independent verification. Each result should retain its reporting grain, inputs, calculation rules, and evidence trail. Missing evidence or a baseline that cannot be explained would pause the workflow for analyst review. The analyst would review the final draft and control any external response.</p>
+        <p>The design pairs deterministic SQL and Python calculations with independent verification and human approval. Results would retain their reporting grain, inputs, rules, and evidence trail. Missing evidence or an unexplained baseline would pause the workflow. The analyst would review the draft and control any external response.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="progress">
         <h2 id="progress">Current progress and next steps</h2>
-        <p><strong>Completed.</strong> My individual weekly assignments, SQL and notebook work, and validation exercises are complete. The team completed the workflow design for this phase, and I completed my five written specifications.</p>
-        <p><strong>Planned.</strong> An optional practice session would test handoffs on sample objections, identify failures, and refine verification and escalation. Threshold and rounding conventions still need confirmation for a fuller implementation and end-to-end validation.</p>
-      </section>
-
-      <section class="detail-section" aria-labelledby="methods">
-        <h2 id="methods">Tools and methods</h2>
-        <p>DuckDB SQL, Python, Jupyter Notebooks, and Parquet. I used joins, CTEs, views, and aggregations to validate grain and cardinality, analyze fraud and dispute events, and compare rule-based scenarios. The design work covered skill specifications and agentic workflow design, with AI-assisted review and refinement.</p>
+        <p><strong>Completed.</strong> My weekly assignments, SQL and notebooks, validation exercises, and five written specifications. The team completed the workflow design for this phase.</p>
+        <p><strong>Planned.</strong> An optional practice session would test handoffs on sample objections and refine verification and escalation. Threshold and rounding conventions still need confirmation before fuller implementation and end-to-end validation.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="takeaways">
         <h2 id="takeaways">Limitations and takeaways</h2>
-        <p>The dataset is synthetic and the monitoring definitions are specific to the course. Source review checked saved notebook outputs, recomputed arithmetic, and reran test fixtures. Full raw-data reproduction and integrated agent execution remain open.</p>
-        <p>I learned to check what each row represents before trusting a risk ratio. Clear business rules and reproducible calculations make a result auditable. Independent review and human judgment help determine what the evidence supports.</p>
+        <p>The data is synthetic and the monitoring rules are course-specific. The earlier source review checked saved notebook outputs, recomputed arithmetic, and reran test fixtures. Full raw-data reproduction and integrated agent execution remain open.</p>
+        <p>I learned to check what each row represents before trusting a ratio. Reproducible calculations, clear rules, and independent review make the result auditable.</p>
       </section>
     </article>
   </main>

@@ -2,10 +2,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
 }
 
-.duolingo-case-study .case-study-figure:has(.evidence-image-link) {
-  max-width: 46rem;
-}
-
 .duolingo-case-study .case-study-figure + p {
   margin-top: 1rem;
 }

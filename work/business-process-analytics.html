@@ -30,47 +30,31 @@
         <a class="text-link back-link" href="./"><svg class="icon icon-arrow-left" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-left"></use></svg> <span class="link-title">Back to portfolio</span></a>
         <p class="case-study-meta">BADM 550 Business Practicum · Celonis · Team Project · Fall 2026</p>
         <h1>Business Process Analytics &amp; Optimization</h1>
-        <p>Investigating revenue risk and order rejection through process mining.</p>
+        <p>I tested whether early price changes were linked to order rejection. Rejection rates were similar across the timing bands I compared.</p>
       </header>
 
       <section class="detail-section" aria-labelledby="overview">
         <h2 id="overview">Project overview</h2>
-        <p>Our project team used Celonis Object-Centric Process Mining to study a fictional B2B order-management process with simulated data. The project examined revenue performance, cash flow and labor productivity. My main responsibility was the Revenue workstream, which I completed with one teammate.</p>
+        <p>Our team used <strong>Celonis Object-Centric Process Mining</strong> to examine revenue, cash flow, and labor productivity in a fictional B2B order process with simulated data.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="contribution">
         <h2 id="contribution">My contribution</h2>
-        <p>I independently conducted the Early Price Change investigation. I developed the hypothesis, ran event-sequence and throughput-time queries in Celonis, compared rejection patterns, assessed the evidence and identified what further validation would require.</p>
-        <p>My teammate and I jointly conducted the broader revenue-risk assessment and the five other Revenue investigations. We defined the risk around potentially avoidable order rejection, examined pricing and rejection patterns, and checked how the measures were calculated. We jointly developed the Revenue KPIs, financial scenarios and business recommendations.</p>
-        <h3>Final presentation</h3>
-        <p>Our project team collaboratively developed the introduction and conclusion. I presented Slides 3–5, covering the dataset, methodology, financial assumptions and principal Revenue finding.</p>
+        <p><strong>My investigation.</strong> I developed and tested the Early Price Change hypothesis in Celonis using event sequences, throughput times, and rejection comparisons.</p>
+        <p><strong>Joint Revenue work.</strong> A teammate and I assessed potentially avoidable rejections, ran the five other Revenue investigations, checked the metrics, and developed KPIs, financial scenarios, and recommendations.</p>
+        <p><strong>Final presentation.</strong> The project team developed the introduction and conclusion together. I presented slides 3–5 on the dataset, methods, financial assumptions, and main Revenue finding.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="risk">
         <h2 id="risk">Revenue-risk investigation</h2>
-        <p>Orders involving a recorded price change showed higher rejection than the overall order population. They also accounted for a substantial share of rejected order value. That pattern made price changes a useful signal for prioritizing further investigation.</p>
-        <p>The price-change group was a subset of the overall population. The comparison described an association. Rejected net order value measured the value tied to rejected orders, while realized revenue loss would require a separate analysis.</p>
-      </section>
-
-      <section class="detail-section" aria-labelledby="hypotheses">
-        <h2 id="hypotheses">Revenue hypothesis investigation</h2>
-        <figure class="case-study-figure">
-          <ul class="revenue-matrix" role="list">
-            <li><h3>Price changes near customer confirmation</h3><p>Compare the timing of price changes and confirmation.</p><p><strong>Team assessment.</strong> Open. Average path timings could not establish the sequence on individual orders or why customers rejected them.</p></li>
-            <li><h3>Initial pricing errors and early changes</h3><p>Compare rejection across successive daily timing bands.</p><p><strong>Team assessment.</strong> Rates were similar across the bands. Timing alone provided limited support for the hypothesis.</p></li>
-            <li><h3>Customer and country concentration</h3><p>Compare rejection across customer and country segments.</p><p><strong>Team assessment.</strong> The reported country rates were similar. Customer concentration remained less clear.</p></li>
-            <li><h3>Long processing cycles</h3><p>Check whether price changes tended to follow long delays.</p><p><strong>Team assessment.</strong> The reported changes generally occurred early, offering little support for the long-cycle explanation.</p></li>
-            <li><h3>Repeated price changes</h3><p>Compare price-change events with affected rejected orders.</p><p><strong>Team assessment.</strong> Most affected rejected orders appeared to have a single price change.</p></li>
-            <li><h3>Monthly rejection patterns</h3><p>Look for a spike consistent with a one-time price update.</p><p><strong>Team assessment.</strong> The monthly rejection pattern showed no distinct spike.</p></li>
-          </ul>
-          <figcaption>I independently conducted the early price-change investigation. My teammate and I jointly conducted the other five investigations. The assessments summarize the team's final conclusions.</figcaption>
-        </figure>
+        <p>Orders with a recorded price change had higher rejection than the overall order population and represented a substantial share of rejected order value. The team used this pattern to prioritize further investigation.</p>
+        <p>The price-change group was part of the overall population, so the comparison showed an association. Rejected net order value measures the value tied to rejected orders. Realized revenue loss would require a separate analysis.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="timing">
         <h2 id="timing">Testing the early price-change hypothesis</h2>
-        <p>In Process Explorer, I observed a short average interval between item creation and the recorded price change on the displayed path. I investigated whether incorrect initial quotes or pricing master data might explain early changes.</p>
-        <p>I queried both event sequences. The saved analysis showed price changes preceding rejection, and the reverse query returned no orders. I then used throughput-time filters to compare rejection across successive daily timing bands. The rejection rates were similar, so I left the proposed root cause unconfirmed.</p>
+        <p>In Process Explorer, I saw a short average interval from item creation to price change on the displayed path. I tested whether incorrect initial quotes or pricing master data might explain it.</p>
+        <p>The saved queries showed price changes preceding rejection. The reverse query returned no orders. Rejection rates were <strong>similar across successive daily bands</strong>, leaving the proposed pricing error unconfirmed.</p>
         <figure class="case-study-figure">
           <ol class="revenue-diagram" role="list">
             <li>
@@ -96,13 +80,31 @@
           </ol>
           <figcaption>Analytical explanation of my independent Early Price Change investigation. The diagram shows the query logic for a selected path.</figcaption>
         </figure>
-        <p>The filters used item-level paths to select orders, and I compared rejection at order level. Different items on one order could qualify that order for multiple bands. The separate queries therefore could overlap and could not be summed into a complete distribution. I did not perform a statistical significance test.</p>
+        <p>I filtered by item-level paths and compared rejection at order level. Items from the same order could place it in several bands, so the overlapping results cannot be summed into a distribution. I did not test statistical significance.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="hypotheses">
+        <h2 id="hypotheses">Revenue hypothesis investigation</h2>
+        <details class="reading-details">
+          <summary>View all six hypotheses and team assessments</summary>
+          <figure class="case-study-figure">
+            <ul class="revenue-matrix" role="list">
+              <li><h3>Price changes near customer confirmation</h3><p>Compare the timing of price changes and confirmation.</p><p><strong>Team assessment.</strong> Open. Average path timings could not establish the sequence on individual orders or why customers rejected them.</p></li>
+              <li><h3>Initial pricing errors and early changes</h3><p>Compare rejection across successive daily timing bands.</p><p><strong>Team assessment.</strong> Rates were similar across the bands. Timing alone provided limited support for the hypothesis.</p></li>
+              <li><h3>Customer and country concentration</h3><p>Compare rejection across customer and country segments.</p><p><strong>Team assessment.</strong> The reported country rates were similar. Customer concentration remained less clear.</p></li>
+              <li><h3>Long processing cycles</h3><p>Check whether price changes tended to follow long delays.</p><p><strong>Team assessment.</strong> The reported changes generally occurred early, offering little support for the long-cycle explanation.</p></li>
+              <li><h3>Repeated price changes</h3><p>Compare price-change events with affected rejected orders.</p><p><strong>Team assessment.</strong> Most affected rejected orders appeared to have a single price change.</p></li>
+              <li><h3>Monthly rejection patterns</h3><p>Look for a spike consistent with a one-time price update.</p><p><strong>Team assessment.</strong> The monthly rejection pattern showed no distinct spike.</p></li>
+            </ul>
+            <figcaption>I independently conducted the early price-change investigation. My teammate and I jointly conducted the other five investigations. The assessments summarize the team's final conclusions.</figcaption>
+          </figure>
+        </details>
       </section>
 
       <section class="detail-section" aria-labelledby="validation">
         <h2 id="validation">Evidence validation and limitations</h2>
-        <p>During our joint segment analysis, we flagged that the rejection percentages in some views appeared to measure rejected value. Comparing those percentages with the overall rejection rate by order count would mix financial value and order frequency. We treated the segment comparison as preliminary.</p>
-        <p>Confirming a pricing error would require original and revised prices, the contract or price list valid at order creation, and documented reasons for the change and rejection. Sales organization information and reliable item-to-order aggregation would support more detailed comparisons. The Celonis views we checked provided insufficient information to complete that validation.</p>
+        <p>In the joint segment analysis, some views appeared to show rejection by value. Comparing those views with the overall rate by order count would mix two measures, so we treated the segment comparison as preliminary.</p>
+        <p>Confirming a pricing error would require original and revised prices, the contract or price list at order creation, and documented reasons for the change and rejection. The views we checked lacked sufficient evidence. Sales organization data and reliable item-to-order aggregation would support a closer comparison.</p>
         <figure class="case-study-figure">
           <ol class="revenue-diagram revenue-diagram--five" role="list">
             <li>
@@ -167,17 +169,20 @@
 
       <section class="detail-section" aria-labelledby="scenarios">
         <h2 id="scenarios">Illustrative financial scenarios</h2>
-        <p>We jointly developed scenarios that multiplied rejected net order value by different assumed avoidable shares. The result represented a potential opportunity subject to business validation. An annual interpretation would also require validating the assumed observation period. The project measured no realized savings or financial benefits.</p>
+        <p>My teammate and I multiplied rejected net order value by assumed avoidable shares to estimate a potential opportunity. The scenarios need business validation, including confirmation of the observation period before any annual interpretation. We measured no realized savings or financial benefits.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="takeaways">
         <h2 id="takeaways">Takeaways</h2>
-        <p>I learned to turn a process observation into a testable business hypothesis, check which events and orders each metric counts, and revise my interpretation when the evidence is incomplete. That discipline helped connect process analytics to financial decisions about what to validate and where to pilot a control.</p>
+        <p>I learned to turn a process observation into a testable hypothesis, check which events and orders each metric counts, and use incomplete evidence to decide what to validate before piloting a control.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="methods">
         <h2 id="methods">Tools &amp; methods</h2>
-        <p>Celonis Object-Centric Process Mining (OCPM), Process Explorer, rejection analysis, event-sequence filtering, throughput-time analysis, cohort comparison, business segmentation, hypothesis evaluation, metric validation, KPI design and financial scenario analysis.</p>
+        <details class="reading-details">
+          <summary>Read the process mining and business analysis methods</summary>
+          <p>Celonis Object-Centric Process Mining (OCPM), Process Explorer, rejection analysis, event-sequence filtering, throughput-time analysis, cohort comparison, business segmentation, hypothesis evaluation, metric validation, KPI design and financial scenario analysis.</p>
+        </details>
       </section>
     </article>
   </main>

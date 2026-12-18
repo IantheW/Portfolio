@@ -31,7 +31,7 @@
         <a class="text-link back-link" href="./"><svg class="icon icon-arrow-left" aria-hidden="true" width="20" height="20"><use href="../assets/images/icons.svg#arrow-left"></use></svg> <span class="link-title">Back to portfolio</span></a>
         <p class="case-study-meta">Individual Project · ECON 469 · Fall 2025</p>
         <h1>Apple &amp; Microsoft Portfolio Optimization</h1>
-        <p class="portfolio-lead">Exploring diversification and risk-return trade-offs through quantitative portfolio modeling.</p>
+        <p class="portfolio-lead">I modeled how combining Apple and Microsoft changed monthly risk and return, then checked how the allocation shifted when I changed the objective.</p>
         <p class="portfolio-review-date">Model verification and analytical extension · December 2026</p>
         <dl class="case-study-stats">
           <div><dt>Monthly prices per series</dt><dd>61</dd></div>
@@ -43,20 +43,26 @@
 
       <section class="detail-section" aria-labelledby="overview">
         <h2 id="overview">Project overview and my contribution</h2>
-        <p>I independently collected historical prices from a publicly accessible financial data website, built the Excel model and charts, and completed the ECON 469 coursework without AI. I modeled a fully invested, long-only Apple and Microsoft portfolio and used the S&amp;P 500 to benchmark market exposure.</p>
-        <p>The original sample runs from September 2020 through partial September 2025. I calculated simple close-to-close price returns, arithmetic means, sample standard deviations, covariance, and correlation. Each allocation’s mean return is a weighted average. Its variance also accounts for how the stocks move together. Weights sum to 100% and stay between 0% and 100%.</p>
+        <p>I collected historical prices from a public financial data website and built the original <strong>Excel</strong> model and charts independently for ECON 469, without AI. I modeled a long-only, fully invested Apple–Microsoft portfolio and used the S&amp;P 500 to benchmark market exposure.</p>
+        <p>In December 2026, I used <strong>Python</strong> with Codex assistance to independently check the historical prices, Excel formulas, and saved results and extend the analysis.</p>
+        <details class="reading-details">
+          <summary>Read the sample and portfolio calculation rules</summary>
+          <p>The sample spans September 2020 through partial September 2025. I used simple close-to-close price returns, arithmetic means, sample standard deviations, covariance, and correlation. Portfolio mean return is a weighted average. Variance also accounts for how the stocks move together. Weights range from 0% to 100% and sum to 100%.</p>
+        </details>
       </section>
 
       <section class="detail-section" aria-labelledby="diversification">
         <h2 id="diversification">Diversification lowered sample volatility</h2>
-        <p>Apple’s mean monthly return was 1.4330% at 7.2049% volatility. Microsoft averaged 1.6473% at 6.4409% volatility. The S&amp;P 500 averaged 1.2434% at 4.5590% volatility. The stocks’ correlation of 0.5148 meant they moved together imperfectly, allowing some allocations to have lower sample volatility than either stock alone.</p>
+        <p>The stocks’ correlation of <strong>0.5148</strong> allowed some allocations to have lower sample volatility than either stock alone.</p>
+        <p>Apple averaged 1.4330% monthly return at 7.2049% volatility. Microsoft averaged 1.6473% at 6.4409%. The S&amp;P 500 averaged 1.2434% at 4.5590%.</p>
       </section>
 
       <section class="detail-section" aria-labelledby="minimum">
         <h2 id="minimum">The minimum clustered around 39% Apple</h2>
-        <p>My Excel grid identified 39% Apple and 61% Microsoft as the lowest-volatility allocation, at 5.8745% monthly volatility. The December 2026 Python review reproduced the same grid weights. With full-precision inputs and consistent sample covariance, the continuous minimum was 38.57% Apple and 61.43% Microsoft, with a 1.5646% mean monthly return and 5.8905% volatility.</p>
+        <p>Excel and Python identified the same minimum-volatility grid allocation: <strong>39% Apple and 61% Microsoft</strong>. The original Excel estimate was 5.8745% monthly volatility.</p>
+        <p>With full-precision inputs and consistent sample covariance, the continuous minimum was <strong>38.57% Apple and 61.43% Microsoft</strong>, with a 1.5646% monthly mean return and 5.8905% volatility.</p>
         <figure class="case-study-figure portfolio-figure">
-          <a class="evidence-image-link" data-image-viewer href="../assets/images/apple-microsoft/opportunity-set-blue-hour.png" aria-label="Enlarge the portfolio opportunity set">
+          <a class="evidence-image-link" data-image-viewer href="../assets/images/apple-microsoft/opportunity-set-blue-hour.png" aria-label="Enlarge chart: Portfolio opportunity set">
             <img src="../assets/images/apple-microsoft/opportunity-set-blue-hour.png" width="1078" height="858" alt="Risk-return curve for 101 long-only allocations. The efficient branch runs from minimum variance toward Microsoft. The dashed branch toward Apple is dominated.">
             <span>Enlarge chart</span>
           </a>
@@ -70,7 +76,8 @@
 
       <section class="detail-section" aria-labelledby="objective">
         <h2 id="objective">Changing the objective changed the weights</h2>
-        <p>The December 2026 maximum-Sharpe extension maximized excess return per unit of volatility using an assumed 0.35% monthly risk-free rate. It shifted the allocation to 25.15% Apple and 74.85% Microsoft. The sample mean rose to 1.5934%, volatility to 5.9599%, and the monthly Sharpe ratio was 0.2086.</p>
+        <p>Maximizing excess return per unit of volatility in the December 2026 extension shifted the weights to <strong>25.15% Apple and 74.85% Microsoft</strong> at an assumed 0.35% monthly risk-free rate.</p>
+        <p>The sample monthly mean rose to 1.5934%, volatility to 5.9599%, and the monthly Sharpe ratio was 0.2086.</p>
         <figure class="case-study-figure portfolio-figure">
           <ul class="portfolio-legend" aria-label="Allocation chart legend">
             <li><span class="portfolio-swatch"></span>Apple</li>
@@ -92,9 +99,10 @@
 
       <section class="detail-section" aria-labelledby="benchmark">
         <h2 id="benchmark">The benchmark put market exposure in context</h2>
-        <p>Beta measures how sensitive a stock’s returns were to the benchmark. Apple’s beta was 1.0809 and Microsoft’s was 1.0207. Using those exposures and the 0.35% monthly risk-free assumption, CAPM implied monthly returns of 1.3157% and 1.2619%, respectively. Both sample means were above the model-implied line. Those historical gaps depend on the sample and assumptions.</p>
+        <p>Apple’s beta was 1.0809 and Microsoft’s was 1.0207, measuring their sensitivity to the S&amp;P 500. At the assumed 0.35% monthly risk-free rate, CAPM implied returns of 1.3157% and 1.2619%, respectively.</p>
+        <p>Both sample means were above the CAPM line. The gaps depend on the historical sample and model assumptions.</p>
         <figure class="case-study-figure portfolio-figure">
-          <a class="evidence-image-link" data-image-viewer href="../assets/images/apple-microsoft/security-market-line-blue-hour.png" aria-label="Enlarge the security market line">
+          <a class="evidence-image-link" data-image-viewer href="../assets/images/apple-microsoft/security-market-line-blue-hour.png" aria-label="Enlarge chart: Security market line">
             <img src="../assets/images/apple-microsoft/security-market-line-blue-hour.png" width="1078" height="858" alt="Apple and Microsoft’s observed monthly mean returns plot above the CAPM line. The S&amp;P 500 lies on the line at beta one.">
             <span>Enlarge chart</span>
           </a>
@@ -120,8 +128,9 @@
 
       <section class="detail-section" aria-labelledby="validation">
         <h2 id="validation">Validation and limitations</h2>
-        <p>In December 2026, I used Codex to assist with an independent Python check of the historical prices, Excel formulas, and saved results. The original frontier used rounded inputs and combined sample standard deviations with population covariance. The reviewed model uses sample covariance throughout.</p>
-        <p>Using only the 59 complete intervals moved the minimum-variance Apple weight to 38.34% and the maximum-Sharpe Apple weight to 22.43%. The exact data provider and dividend or corporate-action adjustments remain unconfirmed. The model uses a two-stock universe, depends on the historical sample, and excludes taxes and transaction costs.</p>
+        <p>The original frontier combined rounded inputs, sample standard deviations, and population covariance. The Python review used full precision and sample covariance throughout.</p>
+        <p>Using only the <strong>59 complete intervals</strong> moved the Apple weight to 38.34% for minimum variance and 22.43% for maximum Sharpe.</p>
+        <p>The exact data provider and adjustments for dividends or corporate actions remain unconfirmed. The two-stock model depends on the historical sample and excludes taxes and transaction costs.</p>
         <details class="portfolio-details">
           <summary>Read the opportunity-set reference values</summary>
           <table class="portfolio-table">
@@ -141,7 +150,7 @@
 
       <section class="detail-section" aria-labelledby="takeaways">
         <h2 id="takeaways">Takeaways</h2>
-        <p>Building the model made diversification tangible. The Python check showed me how to trace a small difference back to the inputs, and the objective comparison showed how much the allocation could change when I changed the question.</p>
+        <p>The Python check showed me how to trace small differences back to the inputs. Comparing objectives showed how much the allocation depended on the question I asked.</p>
         <p class="portfolio-disclaimer">Educational analysis of historical price data. The figures represent modeled results and provide neither investment advice, realized performance, nor a forecast.</p>
       </section>
     </article>
