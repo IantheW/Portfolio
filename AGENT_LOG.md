@@ -468,3 +468,11 @@ The new cover is a standalone, explicitly colored SVG. Exported the working base
 - All eight viewer links passed keyboard opening, zoom, fit, Escape and focus return across five widths (40 checks). Grid/List, gallery switching, navigation and contact anchors passed at all widths. Normal-motion desktop checks covered the profile entrance, skip, magnetic CTA and all ten project hover targets.
 - Sample WCAG contrast ratios were 11.91 to 1 for ink on paper, 4.90 to 1 for accent on paper and 7.59 to 1 for series accent on chart paper. Dense charts and authentic screenshots may need zoom on small screens. No physical iOS Safari or full screen-reader audit. Device confirmation remains pending after approved deployment.
 - Removed temporary review files and test artifacts. Physical iPhone Safari verification of the portfolio cover, efficient frontier and CAPM chart remains pending after deployment. Merge and Design Round 3 are outside this approval.
+
+### Design Round 2 — Approved minimalist cover revision
+
+The owner clarified that the eight minimalist covers shown in “Round 2 — Simplified covers ready for review” are approved. This supersedes the cover selection in PR #14. Since #14 had merged, this follow-up starts at main commit f9cb44f035fefaf0e9811340fb74c20a7b6be06b.
+
+Restored the reviewed SVG markup from the recorded implementation, including the final road marking, process shadows and card edge. The temporary copies had been removed during cleanup, so no independent checksum comparison with those files was available. The eight subjects are the winding road, hillside house, tipping blocks, angled card, open book, balancing stones, branching path and ink stroke ending in pixels.
+
+The original simplified-cover review checked all eight illustrations in Chromium and WebKitGTK. Chromium checks passed at 320, 390, 767, 768 and 1440 px, including Grid/List switching and desktop project hover. This follow-up reuses those results. Only the eight cover SVGs and this log change. Both finance PNGs, other analytical visuals, page content and interactions remain unchanged. Physical iPhone Safari verification remains pending after deployment.
