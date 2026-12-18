@@ -1,0 +1,110 @@
+/* Shared reading surfaces for the eight detail pages. */
+main figure {
+  --series-main: color-mix(in srgb, var(--main) 53%, var(--ink));
+  margin: clamp(1.4rem, 3vw, 2rem) 0;
+  font-variant-numeric: tabular-nums;
+}
+main figure figcaption {
+  max-width: 78ch;
+  margin-top: .8rem;
+  padding: 0;
+  border: 0;
+  font: 500 .9rem/1.6 var(--sans);
+  color: var(--editorial-label);
+}
+main .case-study-figure .evidence-image-link :is(img,.visual-chart) {
+  border: 0;
+  border-radius: .45rem;
+  padding: 0;
+}
+main .evidence-image-link {
+  background: var(--chart-paper);
+  color: var(--accent);
+  border-radius: .65rem;
+  padding: clamp(.35rem,1.4vw,1rem) clamp(.35rem,1.4vw,1rem) 0;
+  cursor: zoom-in;
+}
+.evidence-image-link span { gap: .55rem; padding-inline: .4rem; }
+.evidence-image-link span::before {
+  content: "+" / "";
+  font: 600 1.15rem/1 var(--sans);
+}
+.evidence-image-link:is(:hover,:focus-visible) span { color: var(--ink); }
+main :is(.orlando-recovery,.orlando-pipeline,.portfolio-figure:has(.portfolio-allocations),
+          .ai-workflow,.reflection-flow,.reflection-perspectives) {
+  background: var(--chart-paper);
+  border: 0;
+  border-radius: .65rem;
+  padding: clamp(.75rem,2.5vw,1.5rem);
+}
+main .orlando-recovery .evidence-image-link { padding: 0; }
+main .orlando-legend { margin-top: 0; }
+main .orlando-pipeline h3, main .revenue-matrix h3,
+main .ai-workflow strong, main .reflection-perspectives dt {
+  font: 700 1.04rem/1.35 var(--sans);
+}
+main .orlando-inputs, main .orlando-flow { grid-template-columns: 1fr; }
+@media (min-width: 40rem) {
+  main .orlando-inputs { grid-template-columns: repeat(2,1fr); }
+  main .orlando-flow { grid-template-columns: repeat(3,1fr); }
+}
+@media (min-width: 64rem) {
+  main .orlando-inputs { grid-template-columns: repeat(4,1fr); }
+}
+main :is(.risk-grid,.risk-workflow,.revenue-diagram,.revenue-matrix) > li,
+main :is(.duolingo-scorecard,.duolingo-workflow) > div {
+  background: var(--chart-paper);
+  border: 0;
+  border-radius: .55rem;
+  padding: 1rem;
+  line-height: 1.55;
+}
+main .revenue-matrix li:nth-child(2), main .risk-workflow .risk-workflow-owned,
+main .risk-grid--pair li:last-child, main .revenue-diagram li:last-child,
+main .duolingo-scorecard .duolingo-q1 { background: var(--accent-wash); }
+main .duolingo-workflow > div:last-child { background: var(--stage-wash); }
+main .risk-workflow li::before, main .revenue-diagram .revenue-step-number {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 0;
+  font: 700 .9rem/1 var(--sans);
+  color: var(--chart-paper);
+  background: var(--series-main);
+}
+main .risk-workflow .risk-workflow-owned::before,
+main .revenue-diagram > li:last-child .revenue-step-number { background: var(--series-accent); }
+main .revenue-diagram strong { min-height: auto; }
+main .duolingo-scorecard dd strong, main .case-study-stats dd {
+  color: var(--series-accent);
+  font-variant-numeric: tabular-nums;
+}
+main .portfolio-allocations { gap: 1.25rem; }
+main .portfolio-allocations small { font-size: .875rem; }
+main .portfolio-allocations dd { font-size: clamp(.8rem, 3vw, 1rem); }
+main .portfolio-table thead, main .duolingo-matrix thead { background: var(--stage-wash); }
+main :is(.portfolio-table,.duolingo-matrix) { background: var(--chart-paper); }
+main :is(.reflection-flow,.ai-workflow) li { border: 0; border-radius: .4rem; }
+main .reflection-flow li + li::before, main .ai-workflow li:not(:last-child)::after {
+  font-family: system-ui,sans-serif;
+  font-weight: 700;
+}
+/* Align descriptions under the longest step label in each row. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 45rem) {
+    main .revenue-diagram > li {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      justify-items: start;
+    }
+  }
+  @media (min-width: 36rem) {
+    main .duolingo-scorecard > div, main .duolingo-workflow > div {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+  }
+}
